@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BÁO CÁO INFOGRAPHIC KINH TẾ XÃ HỘI VIỆT NAM 2021-2024</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/react@17/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@17/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+    <script src="https://unpkg.com/recharts/umd/Recharts.min.js"></script>
+    <style>
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        h1, h2, h3 {
+            font-weight: bold;
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+            color: #1a202c;
+        }
+        h1 {
+            font-size: 1.875rem;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 0.5rem;
+        }
+        h2 {
+            font-size: 1.5rem;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 0.25rem;
+        }
+        h3 {
+            font-size: 1.25rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            margin-bottom: 1rem;
+        }
+        th, td {
+            border: 1px solid #cbd5e0;
+            padding: 0.75rem;
+            text-align: left;
+        }
+        th {
+            background-color: #f7fafc;
+            font-weight: bold;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .toc {
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border-radius: 0.25rem;
+        }
+        .toc ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        .toc > ul > li {
+            font-weight: bold;
+            margin-top: 0.75rem;
+        }
+        .toc ul ul li {
+            font-weight: normal;
+            margin-top: 0.25rem;
+            padding-left: 1.5rem;
+        }
+        .toc a {
+            text-decoration: none;
+            color: #007bff;
+        }
+        .toc a:hover {
+            text-decoration: underline;
+        }
+        .chart-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 450px; /* Default height */
+            margin-top: 1rem;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <div class="container bg-white shadow-lg rounded-lg">
+        <h1 class="text-center text-3xl font-serif">BÁO CÁO INFOGRAPHIC KINH TẾ XÃ HỘI VIỆT NAM 2021-2024</h1>
+
+        <div id="table-of-contents" class="toc">
+            <h2 class="!text-xl !border-b-0 !mb-4">Mục lục</h2>
+        </div>
+
+        <div id="charts-and-tables"></div>
+
+        <h1>Danh mục tài liệu</h1>
+        <h2>Danh mục tài liệu trích dẫn</h2>
+        <ol class="list-decimal list-inside">
+            <li>Tổng cục Thống kê (2021), <em>Báo cáo tình hình kinh tế - xã hội năm 2021</em>.</li>
+            <li>Tổng cục Thống kê (2022), <em>Báo cáo tình hình kinh tế - xã hội năm 2022</em>.</li>
+            <li>Tổng cục Thống kê (2023), <em>Báo cáo tình hình kinh tế - xã hội năm 2023</em>.</li>
+            <li>Tổng cục Thống kê (2024), <em>Báo cáo tình hình kinh tế - xã hội năm 2024</em>.</li>
+        </ol>
+
+        <h2>Danh mục nguồn dữ liệu đính kèm (Chat)</h2>
+        <ul class="list-disc list-inside">
+            <li>251009_BC KTXH_2021</li>
+            <li>251009_BC KTXH_2022</li>
+            <li>251009_BC KTXH_2023</li>
+            <li>251009_BC KTXH_2024</li>
+            <li>251009_BC KTXH_2025</li>
+        </ul>
+        
+        <h2>Danh mục nguồn dữ liệu đính kèm (Knowledge)</h2>
+        <p>Không có.</p>
+
+        <h2>Danh mục nguồn dữ liệu được thẩm định</h2>
+        <p>Không có.</p>
+
+    </div>
+
+    <script type="text/babel">
+        const { BarChart, Bar, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, PieChart, Pie, Cell, ComposedChart } = Recharts;
+
+        // Data extracted from documents
+        const data = {
+            gdpGrowth: [
+                { name: '2021', 'Tốc độ tăng GDP (%)': 2.58, 'NL-TS': 2.9, 'CN-XD': 4.05, 'Dịch vụ': 1.22 },
+                { name: '2022', 'Tốc độ tăng GDP (%)': 8.02, 'NL-TS': 3.36, 'CN-XD': 7.78, 'Dịch vụ': 9.99 },
+                { name: '2023', 'Tốc độ tăng GDP (%)': 5.05, 'NL-TS': 3.83, 'CN-XD': 3.74, 'Dịch vụ': 6.82 },
+                { name: '2024', 'Tốc độ tăng GDP (%)': 7.09, 'NL-TS': 3.27, 'CN-XD': 8.24, 'Dịch vụ': 7.38 },
+            ],
+            economicStructure: [
+                { name: '2021', 'Nông, lâm nghiệp và thủy sản': 12.36, 'Công nghiệp và xây dựng': 37.86, 'Dịch vụ': 40.95 },
+                { name: '2022', 'Nông, lâm nghiệp và thủy sản': 11.88, 'Công nghiệp và xây dựng': 38.26, 'Dịch vụ': 41.33 },
+                { name: '2023', 'Nông, lâm nghiệp và thủy sản': 11.96, 'Công nghiệp và xây dựng': 37.12, 'Dịch vụ': 42.54 },
+                { name: '2024', 'Nông, lâm nghiệp và thủy sản': 11.86, 'Công nghiệp và xây dựng': 37.64, 'Dịch vụ': 42.36 },
+            ],
+            iipGrowth: [
+                { name: '2021', 'Tốc độ tăng IIP (%)': 4.82 },
+                { name: '2022', 'Tốc độ tăng IIP (%)': 7.8 },
+                { name: '2023', 'Tốc độ tăng IIP (%)': 3.02 },
+                { name: '2024', 'Tốc độ tăng IIP (%)': 8.4 },
+            ],
+            businessRegistration: [
+                { name: '2021', 'Gia nhập và quay lại thị trường': 160.0, 'Rút lui khỏi thị trường': 119.8 },
+                { name: '2022', 'Gia nhập và quay lại thị trường': 208.3, 'Rút lui khỏi thị trường': 143.2 },
+                { name: '2023', 'Gia nhập và quay lại thị trường': 217.7, 'Rút lui khỏi thị trường': 172.6 },
+                { name: '2024', 'Gia nhập và quay lại thị trường': 233.4, 'Rút lui khỏi thị trường': 197.9 },
+            ],
+            fdi: [
+                { name: '2021', 'Vốn đăng ký': 31.15, 'Vốn thực hiện': 19.74 },
+                { name: '2022', 'Vốn đăng ký': 27.72, 'Vốn thực hiện': 22.40 },
+                { name: '2023', 'Vốn đăng ký': 36.60, 'Vốn thực hiện': 23.18 },
+                { name: '2024', 'Vốn đăng ký': 38.23, 'Vốn thực hiện': 25.35 },
+            ],
+            trade: [
+                { name: '2021', 'Xuất khẩu': 336.25, 'Nhập khẩu': 332.25 },
+                { name: '2022', 'Xuất khẩu': 371.85, 'Nhập khẩu': 360.65 },
+                { name: '2023', 'Xuất khẩu': 355.50, 'Nhập khẩu': 327.50 },
+                { name: '2024', 'Xuất khẩu': 405.53, 'Nhập khẩu': 380.76 },
+            ],
+            tradeBalance: [
+                { name: '2021', 'Xuất siêu (Tỷ USD)': 4.00 },
+                { name: '2022', 'Xuất siêu (Tỷ USD)': 11.20 },
+                { name: '2023', 'Xuất siêu (Tỷ USD)': 28.00 },
+                { name: '2024', 'Xuất siêu (Tỷ USD)': 24.77 },
+            ],
+            cpi: [
+                { name: '2021', 'Tăng (%)': 1.84 },
+                { name: '2022', 'Tăng (%)': 3.15 },
+                { name: '2023', 'Tăng (%)': 3.25 },
+                { name: '2024', 'Tăng (%)': 3.63 },
+            ],
+            retailSales: [
+                { name: '2021', 'Tổng mức (Nghìn tỷ đồng)': 4789.5, 'Tăng trưởng (%)': -3.8 },
+                { name: '2022', 'Tổng mức (Nghìn tỷ đồng)': 5679.9, 'Tăng trưởng (%)': 19.8 },
+                { name: '2023', 'Tổng mức (Nghìn tỷ đồng)': 6231.8, 'Tăng trưởng (%)': 9.6 },
+                { name: '2024', 'Tổng mức (Nghìn tỷ đồng)': 6391.0, 'Tăng trưởng (%)': 9.0 },
+            ],
+            internationalVisitors: [
+                { name: '2021', 'Lượt khách (Nghìn người)': 157.3 },
+                { name: '2022', 'Lượt khách (Nghìn người)': 3661.2 },
+                { name: '2023', 'Lượt khách (Nghìn người)': 12600 },
+                { name: '2024', 'Lượt khách (Nghìn người)': 17600 },
+            ]
+        };
+
+        const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042'];
+
+        const reports = [
+            {
+                id: 'gdp-growth',
+                title: 'Tốc độ tăng trưởng Tổng sản phẩm trong nước (GDP)',
+                chart: (
+                    <ResponsiveContainer width="100%" height="100%">
+                        <ComposedChart data={data.gdpGrowth}>
+                            <CartesianGrid strokeDasharray="3 3" />
+                            <XAxis dataKey="name" />
+                            <YAxis yAxisId="left" label={{ value: 'Phần trăm (%)', angle: -90, position: 'insideLeft' }} />
+                            <Tooltip formatter={(value) => `${value.toFixed(2)}%`} />
+                            <Legend />
+                            <Bar yAxisId="left" dataKey="NL-TS" name="Nông, lâm nghiệp và thủy sản" fill="#22c55e" />
+                            <Bar yAxisId="left" dataKey="CN-XD" name="Công nghiệp và xây dựng" fill="#f97316" />
+                            <Bar yAxisId="left" dataKey="Dịch vụ" name="Dịch vụ" fill="#3b82f6" />
+                            <Line yAxisId="left" type="monotone" dataKey="Tốc độ tăng GDP (%)" stroke="#ef4444" strokeWidth={3} dot={{ r: 5 }} activeDot={{ r: 7 }} name="GDP chung" />
+                        </ComposedChart>
+                    </ResponsiveContainer>
+                ),
+                table: (
+                    <tbody>
+                        <tr><th>Năm</th><th>Tốc độ tăng GDP (%)</th><th>Nông, lâm nghiệp và thủy sản (%)</th><th>Công nghiệp và xây dựng (%)</th><th>Dịch vụ (%)</th></tr>
+                        {data.gdpGrowth.map(d => <tr><td>{d.name}</td><td>{d['Tốc độ tăng GDP (%)']}</td><td>{d['NL-TS']}</td><td>{d['CN-XD']}</td><td>{d['Dịch vụ']}</td></tr>)}
+                    </tbody>
+                ),
+                analysis: 'Dữ liệu cho thấy tốc độ tăng trưởng GDP của Việt Nam có sự biến động mạnh trong giai đoạn 2021-2024. Sau mức tăng trưởng khiêm tốn 2,58% vào năm 2021 do ảnh hưởng của đại dịch, nền kinh tế đã có sự phục hồi ngoạn mục vào năm 2022 với mức tăng 8,02%. Tăng trưởng có sự điều chỉnh trong năm 2023 (5,05%) trước khi tăng trở lại mạnh mẽ vào năm 2024 (7,09%). Khu vực công nghiệp - xây dựng và dịch vụ là những động lực tăng trưởng chính, đặc biệt là sự phục hồi của khu vực dịch vụ sau đại dịch.',
+                source: 'Tổng cục Thống kê, Báo cáo tình hình kinh tế - xã hội các năm 2021, 2022, 2023, 2024.'
+            },
+            {
+                id: 'economic-structure',
+                title: 'Cơ cấu kinh tế theo ngành',
+                chart: (
+                     <ResponsiveContainer width="100%" height="100%">
+                        <BarChart data={data.economicStructure} layout="vertical" stackOffset="expand">
+                            <CartesianGrid strokeDasharray="3 3" />
+                            <XAxis type="number" hide={true} />
+                            <YAxis type="category" dataKey="name" width={60} />
+                            <Tooltip formatter={(value, name, props) => `${(value * 100).toFixed(2)}%`} />
+                            <Legend />
+                            <Bar dataKey="Nông, lâm nghiệp và thủy sản" stackId="a" fill="#22c55e" />
+                            <Bar dataKey="Công nghiệp và xây dựng" stackId="a" fill="#f97316" />
+                            <Bar dataKey="Dịch vụ" stackId="a" fill="#3b82f6" />
+                        </BarChart>
+                    </ResponsiveContainer>
+                ),
+                table: (
+                    <tbody>
+                        <tr><th>Năm</th><th>Nông, lâm nghiệp và thủy sản (%)</th><th>Công nghiệp và xây dựng (%)</th><th>Dịch vụ (%)</th></tr>
+                        {data.economicStructure.map(d => <tr><td>{d.name}</td><td>{d['Nông, lâm nghiệp và thủy sản']}</td><td>{d['Công nghiệp và xây dựng']}</td><td>{d['Dịch vụ']}</td></tr>)}
+                    </tbody>
+                ),
+                analysis: 'Cơ cấu kinh tế Việt Nam giai đoạn 2021-2024 duy trì sự ổn định tương đối. Khu vực dịch vụ và công nghiệp - xây dựng vẫn là hai trụ cột chính, chiếm tổng cộng khoảng 78-79% GDP. Có sự dịch chuyển nhẹ về tỷ trọng giữa các ngành qua các năm, phản ánh sự phục hồi không đồng đều sau đại dịch, tuy nhiên cấu trúc tổng thể vẫn cho thấy định hướng công nghiệp hóa, hiện đại hóa và gia tăng tỷ trọng khu vực dịch vụ.',
+                source: 'Tổng cục Thống kê, Báo cáo tình hình kinh tế - xã hội các năm 2021, 2022, 2023, 2024.'
+            },
+            {
+                id: 'iip-growth',
+                title: 'Tốc độ tăng Chỉ số sản xuất công nghiệp (IIP)',
+                chart: (
+                    <ResponsiveContainer width="100%" height="100%">
+                        <BarChart data={data.iipGrowth}>
+                            <CartesianGrid strokeDasharray="3 3" />
+                            <XAxis dataKey="name" />
+                            <YAxis label={{ value: 'Phần trăm (%)', angle: -90, position: 'insideLeft' }} />
+                            <Tooltip formatter={(value) => `${value.toFixed(2)}%`} />
+                            <Legend />
+                            <Bar dataKey="Tốc độ tăng IIP (%)" fill="#8884d8" />
+                        </BarChart>
+                    </ResponsiveContainer>
+                ),
+                table: (
+                    <tbody>
+                        <tr><th>Năm</th><th>Tốc độ tăng IIP (%)</th></tr>
+                        {data.iipGrowth.map(d => <tr><td>{d.name}</td><td>{d['Tốc độ tăng IIP (%)']}</td></tr>)}
+                    </tbody>
+                ),
+                analysis: 'Chỉ số sản xuất công nghiệp (IIP) phản ánh rõ nét sự biến động của nền kinh tế. Sau mức tăng trưởng vừa phải năm 2021, IIP đã tăng mạnh mẽ vào năm 2022 (7,8%). Tuy nhiên, đối mặt với khó khăn chung của kinh tế toàn cầu, tốc độ tăng IIP đã chậm lại đáng kể trong năm 2023 (3,02%) trước khi phục hồi trở lại vào năm 2024 (8,4%). Điều này cho thấy sự nhạy cảm của khu vực sản xuất công nghiệp với các biến động của thị trường toàn cầu.',
+                source: 'Tổng cục Thống kê, Báo cáo tình hình kinh tế - xã hội các năm 2021, 2022, 2023, 2024.'
+            },
+            {
+                id: 'business-registration',
+                title: 'Tình hình đăng ký doanh nghiệp',
+                 chart: (
+                    <ResponsiveContainer width="100%" height="100%">
+                        <BarChart data={data.businessRegistration}>
+                            <CartesianGrid strokeDasharray="3 3" />
+                            <XAxis dataKey="name" />
+                            <YAxis label={{ value: 'Nghìn doanh nghiệp', angle: -90, position: 'insideLeft' }}/>
+                            <Tooltip formatter={(value) => `${value.toFixed(1)} nghìn`} />
+                            <Legend />
+                            <Bar dataKey="Gia nhập và quay lại thị trường" fill="#82ca9d" />
+                            <Bar dataKey="Rút lui khỏi thị trường" fill="#ef4444" />
+                        </BarChart>
+                    </ResponsiveContainer>
+                ),
+                table: (
+                    <tbody>
+                        <tr><th>Năm</th><th>Gia nhập và quay lại thị trường (Nghìn DN)</th><th>Rút lui khỏi thị trường (Nghìn DN)</th></tr>
+                        {data.businessRegistration.map(d => <tr><td>{d.name}</td><td>{d['Gia nhập và quay lại thị trường']}</td><td>{d['Rút lui khỏi thị trường']}</td></tr>)}
+                    </tbody>
+                ),
+                analysis: 'Số lượng doanh nghiệp gia nhập và quay trở lại thị trường liên tục tăng qua các năm, cho thấy tinh thần khởi nghiệp và sự phục hồi của nền kinh tế. Tuy nhiên, số doanh nghiệp rút lui khỏi thị trường cũng tăng theo, phản ánh môi trường kinh doanh vẫn còn nhiều thách thức. Chênh lệch giữa hai chỉ số này cho thấy sự mở rộng ròng của khu vực doanh nghiệp.',
+                source: 'Tổng cục Thống kê, Báo cáo tình hình kinh tế - xã hội các năm 2021, 2022, 2023, 2024.'
+            },
+            {
+                id: 'fdi',
+                title: 'Thu hút và thực hiện vốn đầu tư trực tiếp nước ngoài (FDI)',
+                 chart: (
+                    <ResponsiveContainer width="100%" height="100%">
+                        <LineChart data={data.fdi}>
+                             <CartesianGrid strokeDasharray="3 3" />
+                            <XAxis dataKey="name" />
+                            <YAxis label={{ value: 'Tỷ USD', angle: -90, position: 'insideLeft' }}/>
+                            <Tooltip formatter={(value) => `${value.toFixed(2)} Tỷ USD`} />
+                            <Legend />
+                            <Line type="monotone" dataKey="Vốn đăng ký" stroke="#8884d8" strokeWidth={2} />
+                            <Line type="monotone" dataKey="Vốn thực hiện" stroke="#82ca9d" strokeWidth={2} />
+                        </LineChart>
+                    </ResponsiveContainer>
+                ),
+                table: (
+                     <tbody>
+                        <tr><th>Năm</th><th>Vốn đăng ký (Tỷ USD)</th><th>Vốn thực hiện (Tỷ USD)</th></tr>
+                        {data.fdi.map(d => <tr><td>{d.name}</td><td>{d['Vốn đăng ký']}</td><td>{d['Vốn thực hiện']}</td></tr>)}
+                    </tbody>
+                ),
+                analysis: 'Việt Nam tiếp tục là điểm đến hấp dẫn cho các nhà đầu tư nước ngoài. Vốn FDI thực hiện cho thấy sự tăng trưởng ổn định và bền vững qua các năm, đạt mức cao nhất là 25,35 tỷ USD vào năm 2024. Vốn đăng ký có sự biến động nhưng nhìn chung vẫn duy trì ở mức cao, thể hiện niềm tin của nhà đầu tư vào tiềm năng tăng trưởng của Việt Nam.',
+                source: 'Tổng cục Thống kê, Báo cáo tình hình kinh tế - xã hội các năm 2021, 2022, 2023, 2024.'
+            },
+            {
+                id: 'trade',
+                title: 'Kim ngạch xuất nhập khẩu hàng hóa',
+                 chart: (
+                    <ResponsiveContainer width="100%" height="100%">
+                        <BarChart data={data.trade}>
+                            <CartesianGrid strokeDasharray="3 3" />
+                            <XAxis dataKey="name" />
+                            <YAxis label={{ value: 'Tỷ USD', angle: -90, position: 'insideLeft' }} />
+                            <Tooltip formatter={(value) => `${value.toFixed(2)} Tỷ USD`} />
+                            <Legend />
+                            <Bar dataKey="Xuất khẩu" fill="#3b82f6" />
+                            <Bar dataKey="Nhập khẩu" fill="#f97316" />
+                        </BarChart>
+                    </ResponsiveContainer>
+                ),
+                table: (
+                    <tbody>
+                        <tr><th>Năm</th><th>Xuất khẩu (Tỷ USD)</th><th>Nhập khẩu (Tỷ USD)</th></tr>
+                        {data.trade.map(d => <tr><td>{d.name}</td><td>{d['Xuất khẩu']}</td><td>{d['Nhập khẩu']}</td></tr>)}
+                    </tbody>
+                ),
+                analysis: 'Hoạt động xuất nhập khẩu hàng hóa của Việt Nam ghi nhận sự tăng trưởng ấn tượng trong giai đoạn 2021-2024. Tổng kim ngạch liên tục tăng, vượt mốc 600 tỷ USD từ năm 2021 và đạt trên 780 tỷ USD vào năm 2024. Cả xuất khẩu và nhập khẩu đều tăng trưởng mạnh mẽ, phản ánh sự phục hồi của sản xuất và nhu cầu thị trường sau đại dịch.',
+                source: 'Tổng cục Thống kê, Báo cáo tình hình kinh tế - xã hội các năm 2021, 2022, 2023, 2024.'
+            },
+            {
+                id: 'trade-balance',
+                title: 'Cán cân thương mại hàng hóa',
+                chart: (
+                     <ResponsiveContainer width="100%" height="100%">
+                        <BarChart data={data.tradeBalance}>
+                            <CartesianGrid strokeDasharray="3 3" />
+                            <XAxis dataKey="name" />
+                            <YAxis label={{ value: 'Tỷ USD', angle: -90, position: 'insideLeft' }}/>
+                            <Tooltip formatter={(value) => `${value.toFixed(2)} Tỷ USD`} />
+                            <Legend />
+                            <Bar dataKey="Xuất siêu (Tỷ USD)" fill="#22c55e" />
+                        </BarChart>
+                    </ResponsiveContainer>
+                ),
+                table: (
+                     <tbody>
+                        <tr><th>Năm</th><th>Xuất siêu (Tỷ USD)</th></tr>
+                        {data.tradeBalance.map(d => <tr><td>{d.name}</td><td>{d['Xuất siêu (Tỷ USD)']}</td></tr>)}
+                    </tbody>
+                ),
+                analysis: 'Việt Nam duy trì vị thế xuất siêu trong suốt giai đoạn 2021-2024. Mức xuất siêu đạt đỉnh vào năm 2023 với 28 tỷ USD. Điều này cho thấy năng lực cạnh tranh của hàng hóa Việt Nam trên thị trường quốc tế, góp phần ổn định kinh tế vĩ mô và tăng dự trữ ngoại hối.',
+                source: 'Tổng cục Thống kê, Báo cáo tình hình kinh tế - xã hội các năm 2021, 2022, 2023, 2024.'
+            },
+            {
+                id: 'cpi',
+                title: 'Tốc độ tăng Chỉ số giá tiêu dùng (CPI) bình quân',
+                chart: (
+                    <ResponsiveContainer width="100%" height="100%">
+                        <LineChart data={data.cpi}>
+                             <CartesianGrid strokeDasharray="3 3" />
+                            <XAxis dataKey="name" />
+                            <YAxis label={{ value: 'Phần trăm (%)', angle: -90, position: 'insideLeft' }}/>
+                            <Tooltip formatter={(value) => `${value.toFixed(2)}%`} />
+                            <Legend />
+                            <Line type="monotone" dataKey="Tăng (%)" stroke="#ef4444" strokeWidth={2} />
+                        </LineChart>
+                    </ResponsiveContainer>
+                ),
+                table: (
+                    <tbody>
+                        <tr><th>Năm</th><th>Tăng (%)</th></tr>
+                        {data.cpi.map(d => <tr><td>{d.name}</td><td>{d['Tăng (%)']}</td></tr>)}
+                    </tbody>
+                ),
+                analysis: 'Lạm phát của Việt Nam được kiểm soát tốt trong giai đoạn 2021-2024. CPI bình quân năm tăng từ 1,84% năm 2021 lên 3,63% năm 2024, nhưng vẫn nằm trong mục tiêu của Quốc hội đề ra. Việc kiểm soát lạm phát thành công đã góp phần quan trọng vào việc ổn định kinh tế vĩ mô và đời sống người dân.',
+                source: 'Tổng cục Thống kê, Báo cáo tình hình kinh tế - xã hội các năm 2021, 2022, 2023, 2024.'
+            },
+             {
+                id: 'retail-sales',
+                title: 'Tổng mức bán lẻ hàng hóa và doanh thu dịch vụ tiêu dùng',
+                chart: (
+                    <ResponsiveContainer width="100%" height="100%">
+                        <ComposedChart data={data.retailSales}>
+                            <CartesianGrid strokeDasharray="3 3" />
+                            <XAxis dataKey="name" />
+                            <YAxis yAxisId="left" orientation="left" stroke="#8884d8" label={{ value: 'Nghìn tỷ đồng', angle: -90, position: 'insideLeft' }} />
+                            <YAxis yAxisId="right" orientation="right" stroke="#82ca9d" label={{ value: 'Tăng trưởng (%)', angle: 90, position: 'insideRight' }}/>
+                            <Tooltip formatter={(value, name) => name === 'Tăng trưởng (%)' ? `${value.toFixed(1)}%` : `${value.toLocaleString('vi-VN')} nghìn tỷ đồng`} />
+                            <Legend />
+                            <Bar yAxisId="left" dataKey="Tổng mức (Nghìn tỷ đồng)" barSize={40} fill="#8884d8" />
+                            <Line yAxisId="right" type="monotone" dataKey="Tăng trưởng (%)" stroke="#ff7300" />
+                        </ComposedChart>
+                    </ResponsiveContainer>
+                ),
+                table: (
+                    <tbody>
+                        <tr><th>Năm</th><th>Tổng mức (Nghìn tỷ đồng)</th><th>Tăng trưởng (%)</th></tr>
+                        {data.retailSales.map(d => <tr><td>{d.name}</td><td>{d['Tổng mức (Nghìn tỷ đồng)']}</td><td>{d['Tăng trưởng (%)']}</td></tr>)}
+                    </tbody>
+                ),
+                analysis: 'Thị trường tiêu dùng nội địa cho thấy sự phục hồi mạnh mẽ sau sụt giảm năm 2021. Tăng trưởng bùng nổ 19,8% vào năm 2022 và duy trì ở mức cao 9-9,6% trong hai năm tiếp theo. Quy mô tổng mức bán lẻ liên tục tăng, thể hiện sức mua trong nước là một trụ đỡ quan trọng cho tăng trưởng kinh tế.',
+                source: 'Tổng cục Thống kê, Báo cáo tình hình kinh tế - xã hội các năm 2021, 2022, 2023, 2024.'
+            },
+            {
+                id: 'international-visitors',
+                title: 'Lượng khách quốc tế đến Việt Nam',
+                chart: (
+                    <ResponsiveContainer width="100%" height="100%">
+                        <BarChart data={data.internationalVisitors}>
+                            <CartesianGrid strokeDasharray="3 3" />
+                            <XAxis dataKey="name" />
+                            <YAxis label={{ value: 'Nghìn lượt người', angle: -90, position: 'insideLeft' }}/>
+                            <Tooltip formatter={(value) => `${value.toLocaleString('vi-VN')} nghìn người`} />
+                            <Legend />
+                            <Bar dataKey="Lượt khách (Nghìn người)" fill="#ffc658" />
+                        </BarChart>
+                    </ResponsiveContainer>
+                ),
+                table: (
+                    <tbody>
+                        <tr><th>Năm</th><th>Lượt khách (Nghìn người)</th></tr>
+                        {data.internationalVisitors.map(d => <tr><td>{d.name}</td><td>{d['Lượt khách (Nghìn người)']}</td></tr>)}
+                    </tbody>
+                ),
+                analysis: 'Ngành du lịch đã có sự phục hồi ngoạn mục sau khi mở cửa trở lại. Từ mức rất thấp vào năm 2021 (157,3 nghìn lượt), lượng khách quốc tế đã tăng vọt lên 3,66 triệu lượt vào năm 2022, và tiếp tục tăng mạnh lên 12,6 triệu và 17,6 triệu lượt trong hai năm tiếp theo. Điều này khẳng định sức hấp dẫn của du lịch Việt Nam và hiệu quả của các chính sách mở cửa, xúc tiến du lịch.',
+                source: 'Tổng cục Thống kê, Báo cáo tình hình kinh tế - xã hội các năm 2021, 2022, 2023, 2024.'
+            }
+        ];
+
+        function App() {
+            return (
+                <div>
+                    {reports.map((report, index) => (
+                        <div key={report.id}>
+                            <h1 id={report.id}>{`${index + 1}. ${report.title}`}</h1>
+                            <h2 id={`${report.id}-chart`}>{`${index + 1}.1. Biểu đồ Infographic`}</h2>
+                            <div className="chart-container">
+                                {report.chart}
+                            </div>
+                            <h2 id={`${report.id}-table`}>{`${index + 1}.2. Bảng số liệu`}</h2>
+                            <table className="table-auto">
+                                <thead>
+                                    {React.cloneElement(report.table.props.children[0], {
+                                        children: React.Children.map(report.table.props.children[0].props.children, (th) => <th>{th.props.children}</th>)
+                                    })}
+                                </thead>
+                                {report.table.props.children.slice(1)}
+                            </table>
+                            <h2 id={`${report.id}-analysis`}>{`${index + 1}.3. Ghi chú và Phân tích`}</h2>
+                            <p>{report.analysis}</p>
+                            <h2 id={`${report.id}-source`}>{`${index + 1}.4. Nguồn`}</h2>
+                            <p>{report.source}</p>
+                        </div>
+                    ))}
+                </div>
+            );
+        }
+
+        ReactDOM.render(<App />, document.getElementById('charts-and-tables'));
+        
+        // Auto-generate Table of Contents
+        const tocContainer = document.getElementById('table-of-contents');
+        const mainList = document.createElement('ul');
+        
+        reports.forEach((report, index) => {
+            const mainItem = document.createElement('li');
+            const mainLink = document.createElement('a');
+            mainLink.href = `#${report.id}`;
+            mainLink.textContent = `${index + 1}. ${report.title}`;
+            mainItem.appendChild(mainLink);
+            
+            const subList = document.createElement('ul');
+            
+            const subItems = [
+                { id: `${report.id}-chart`, text: `${index + 1}.1. Biểu đồ Infographic` },
+                { id: `${report.id}-table`, text: `${index + 1}.2. Bảng số liệu` },
+                { id: `${report.id}-analysis`, text: `${index + 1}.3. Ghi chú và Phân tích` },
+                { id: `${report.id}-source`, text: `${index + 1}.4. Nguồn` }
+            ];
+
+            subItems.forEach(item => {
+                const subItem = document.createElement('li');
+                const subLink = document.createElement('a');
+                subLink.href = `#${item.id}`;
+                subLink.textContent = item.text;
+                subItem.appendChild(subLink);
+                subList.appendChild(subItem);
+            });
+
+            mainItem.appendChild(subList);
+            mainList.appendChild(mainItem);
+        });
+        
+        tocContainer.appendChild(mainList);
+    </script>
+</body>
+</html>

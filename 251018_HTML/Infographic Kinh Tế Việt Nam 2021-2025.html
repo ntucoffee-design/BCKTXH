@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infographic Toàn Cảnh: Kinh Tế Việt Nam 2021-2025</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            padding: 1.5rem;
+            background-color: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            height: 400px; /* Fixed height for consistency */
+            display: flex;
+            flex-direction: column;
+        }
+        .chart-canvas {
+            flex-grow: 1;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 p-4 sm:p-6 md:p-8">
+    <div class="max-w-7xl mx-auto">
+        <!-- Header -->
+        <header class="text-center mb-10">
+            <h1 class="text-3xl sm:text-4xl font-bold text-gray-800">Toàn Cảnh Kinh Tế Việt Nam 2021-2025</h1>
+            <p class="text-lg sm:text-xl text-blue-700 font-semibold mt-2">Phân Tích Dữ Liệu Về Sự Phân Hóa Tăng Trưởng</p>
+        </header>
+
+        <!-- Main Content Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+            <!-- Bảng 1: GDP & CPI -->
+            <div class="chart-container lg:col-span-2">
+                <h2 class="text-lg font-bold text-gray-700 mb-2 text-center">Các Chỉ Tiêu Vĩ Mô Chính (%)</h2>
+                <canvas id="macroChart" class="chart-canvas"></canvas>
+            </div>
+
+            <!-- Bảng 3: Sector Growth -->
+            <div class="chart-container lg:col-span-2">
+                <h2 class="text-lg font-bold text-gray-700 mb-2 text-center">Tăng Trưởng Theo Khu Vực Kinh Tế (%)</h2>
+                <canvas id="sectorGrowthChart" class="chart-canvas"></canvas>
+            </div>
+            
+            <!-- Bảng 5: Trade Balance Contrast: The Core Story -->
+            <div class="chart-container md:col-span-2 lg:col-span-4">
+                 <h2 class="text-xl font-bold text-gray-800 mb-1 text-center">Câu Chuyện Cốt Lõi: Sự Phân Hóa Của Cán Cân Thương Mại</h2>
+                <p class="text-center text-gray-600 mb-4 text-sm">Đối lập giữa khu vực FDI (xuất siêu) và khu vực trong nước (nhập siêu) - (tỷ USD)</p>
+                <canvas id="tradeBalanceChart" class="chart-canvas"></canvas>
+            </div>
+            
+            <!-- Bảng 7: FDI -->
+            <div class="chart-container lg:col-span-2">
+                <h2 class="text-lg font-bold text-gray-700 mb-2 text-center">Động Lực Vốn FDI (tỷ USD)</h2>
+                <canvas id="fdiChart" class="chart-canvas"></canvas>
+            </div>
+
+            <!-- Bảng 6: Business Dynamics -->
+            <div class="chart-container lg:col-span-2">
+                <h2 class="text-lg font-bold text-gray-700 mb-2 text-center">"Sức Khỏe" Doanh Nghiệp (nghìn doanh nghiệp)</h2>
+                <canvas id="businessChart" class="chart-canvas"></canvas>
+            </div>
+            
+            <!-- Bảng 9: IIP -->
+            <div class="chart-container">
+                 <h2 class="text-lg font-bold text-gray-700 mb-2 text-center">Sản Xuất Công Nghiệp (IIP, %)</h2>
+                <canvas id="iipChart" class="chart-canvas"></canvas>
+            </div>
+            
+            <!-- Bảng 10: Retail -->
+            <div class="chart-container">
+                <h2 class="text-lg font-bold text-gray-700 mb-2 text-center">Bán Lẻ & Tiêu Dùng (%)</h2>
+                <canvas id="retailChart" class="chart-canvas"></canvas>
+            </div>
+            
+            <!-- Bảng 4: Overall Trade -->
+             <div class="chart-container">
+                <h2 class="text-lg font-bold text-gray-700 mb-2 text-center">Ngoại Thương Toàn Cảnh (tỷ USD)</h2>
+                <canvas id="overallTradeChart" class="chart-canvas"></canvas>
+            </div>
+
+            <!-- Bảng 8: Budget -->
+             <div class="chart-container">
+                <h2 class="text-lg font-bold text-gray-700 mb-2 text-center">Ngân Sách Nhà Nước (nghìn tỷ)</h2>
+                <canvas id="budgetChart" class="chart-canvas"></canvas>
+            </div>
+
+        </div>
+        
+        <!-- Footer -->
+        <footer class="text-center mt-10">
+            <p class="text-sm text-gray-500">Nguồn: Tổng hợp từ các file Báo cáo Tình hình Kinh tế - Xã hội (251009_BC KTXH).</p>
+            <p class="text-sm text-gray-500">Ghi chú: Dữ liệu năm 2024 là dự báo, 9 tháng 2025 là ước tính.</p>
+        </footer>
+    </div>
+
+<script>
+    const labels = ['2021', '2022', '2023', '2024*', '9T 2025*'];
+    const chartOptions = (yAxisTitle = '') => ({
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: { position: 'bottom', labels: { font: { size: 10 } } },
+            tooltip: {
+                callbacks: {
+                    label: function(context) {
+                        let label = context.dataset.label || '';
+                        if (label) label += ': ';
+                        if (context.parsed.y !== null) label += context.parsed.y + (context.dataset.unit || '');
+                        return label;
+                    }
+                }
+            }
+        },
+        scales: {
+            y: { beginAtZero: true, title: { display: !!yAxisTitle, text: yAxisTitle }, ticks: { font: { family: "'Inter', sans-serif", size: 10 } } },
+            x: { ticks: { font: { family: "'Inter', sans-serif", size: 10 } } }
+        }
+    });
+
+    // Bảng 1: Macro Chart (GDP & CPI)
+    new Chart(document.getElementById('macroChart'), {
+        type: 'bar',
+        data: {
+            labels,
+            datasets: [
+                { type: 'line', label: 'Tốc độ tăng CPI', data: [1.84, 3.15, 3.25, 3.5, 4.0], borderColor: 'rgb(239, 68, 68)', backgroundColor: 'rgba(239, 68, 68, 0.5)', yAxisID: 'y1', unit: '%' },
+                { type: 'bar', label: 'Tốc độ tăng GDP', data: [2.58, 8.02, 5.05, 6.08, 7.85], backgroundColor: 'rgb(59, 130, 246)', yAxisID: 'y', unit: '%' }
+            ]
+        },
+        options: { ...chartOptions(), scales: { y: { beginAtZero: true, position: 'left', title: {display: true, text: 'GDP (%)'} }, y1: { type: 'linear', display: true, position: 'right', grid: { drawOnChartArea: false }, title: {display: true, text: 'CPI (%)'} } } }
+    });
+    
+    // Bảng 3: Sector Growth Chart
+    new Chart(document.getElementById('sectorGrowthChart'), {
+        type: 'bar',
+        data: {
+            labels,
+            datasets: [
+                { label: 'Nông, lâm, thủy sản', data: [2.90, 3.36, 3.83, 3.5, 3.84], backgroundColor: '#16a34a', unit: '%' },
+                { label: 'Công nghiệp & Xây dựng', data: [4.05, 7.78, 3.74, 6.9, 8.33], backgroundColor: '#f97316', unit: '%' },
+                { label: 'Dịch vụ', data: [1.22, 9.99, 6.82, 6.6, 8.14], backgroundColor: '#3b82f6', unit: '%' }
+            ]
+        },
+        options: { ...chartOptions('%'), scales: { x: { stacked: true }, y: { stacked: true, title: {display: true, text: 'Tốc độ tăng GVA (%)'} } } }
+    });
+
+    // Bảng 5: Trade Balance Chart
+    const tradeBalanceOptions = { ...chartOptions('Tỷ USD') };
+    tradeBalanceOptions.scales.y.beginAtZero = false;
+    new Chart(document.getElementById('tradeBalanceChart'), {
+        type: 'bar',
+        data: {
+            labels,
+            datasets: [
+                { label: 'Khu vực FDI (Xuất siêu)', data: [29.36, 33.5, 48.3, 31.0, 33.76], backgroundColor: 'rgb(34, 197, 94)', unit: ' tỷ USD' },
+                { label: 'Khu vực trong nước (Nhập siêu)', data: [-25.36, -21.1, -20.3, -18.0, -23.28], backgroundColor: 'rgb(239, 68, 68)', unit: ' tỷ USD' }
+            ]
+        },
+        options: tradeBalanceOptions
+    });
+
+    // Bảng 7: FDI Chart
+    new Chart(document.getElementById('fdiChart'), {
+        type: 'bar',
+        data: {
+            labels,
+            datasets: [
+                { label: 'Vốn đăng ký', data: [31.15, 27.72, 36.6, 28.5, 29.14], backgroundColor: '#a855f7', unit: ' tỷ USD' },
+                { label: 'Vốn thực hiện', data: [19.74, 22.4, 23.2, 24.0, 18.34], backgroundColor: '#14b8a6', unit: ' tỷ USD' }
+            ]
+        },
+        options: chartOptions('Tỷ USD')
+    });
+    
+    // Bảng 6: Business Chart
+    new Chart(document.getElementById('businessChart'), {
+        type: 'bar',
+        data: {
+            labels,
+            datasets: [
+                { label: 'Thành lập mới', data: [116.8, 148.5, 159.3, 170.0, 130.0], backgroundColor: 'rgb(59, 130, 246)', unit: ' nghìn' },
+                { label: 'Rút lui khỏi thị trường', data: [119.8, 143.2, 172.6, 180.0, 140.0], backgroundColor: 'rgb(249, 115, 22)', unit: ' nghìn' }
+            ]
+        },
+        options: chartOptions('Nghìn Doanh nghiệp')
+    });
+
+    // Bảng 9: IIP Chart
+    new Chart(document.getElementById('iipChart'), {
+        type: 'line',
+        data: {
+            labels,
+            datasets: [{ label: 'Tăng trưởng IIP', data: [4.82, 7.8, 1.5, 7.0, 8.8], borderColor: '#ef4444', tension: 0.1, fill: false, unit: '%' }]
+        },
+        options: chartOptions('%')
+    });
+
+    // Bảng 10: Retail Chart
+    new Chart(document.getElementById('retailChart'), {
+        type: 'line',
+        data: {
+            labels,
+            datasets: [{ label: 'Tăng trưởng bán lẻ', data: [3.9, 19.8, 8.7, 9.5, 10.2], borderColor: '#8b5cf6', tension: 0.1, fill: false, unit: '%' }]
+        },
+        options: chartOptions('%')
+    });
+    
+    // Bảng 4: Overall Trade Chart
+    new Chart(document.getElementById('overallTradeChart'), {
+        type: 'bar',
+        data: {
+            labels,
+            datasets: [
+                { label: 'Xuất khẩu', data: [336.31, 371.30, 355.5, 378.0, 308.52], backgroundColor: '#22c55e', unit: ' tỷ USD'},
+                { label: 'Nhập khẩu', data: [332.25, 358.90, 327.5, 365.0, 298.04], backgroundColor: '#f43f5e', unit: ' tỷ USD'}
+            ]
+        },
+        options: chartOptions('Tỷ USD')
+    });
+    
+    // Bảng 8: Budget Chart
+    new Chart(document.getElementById('budgetChart'), {
+        type: 'bar',
+        data: {
+            labels,
+            datasets: [
+                { label: 'Thu NSNN', data: [1563.3, 1815.5, 1717.8, 1750.0, 1350.0], backgroundColor: '#10b981', unit: ' nghìn tỷ'},
+                { label: 'Chi NSNN', data: [1879.0, 1558.4, 2158.6, 2200.0, 1650.0], backgroundColor: '#f97316', unit: ' nghìn tỷ'}
+            ]
+        },
+        options: chartOptions('Nghìn Tỷ Đồng')
+    });
+
+</script>
+</body>
+</html>
+

@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>251017_1345_WebInfographic_Tổng quan Kinh tế Xã hội Việt Nam 2021-2025</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .chart-container {
+            height: 400px;
+        }
+        h1, h2, h3 {
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <div class="container mx-auto p-4 sm:p-6 lg:p-8">
+        <!-- Header -->
+        <header class="text-center mb-10">
+            <p class="text-sm text-gray-600">251017_1345_webinfographic_tổng quan kinh tế xã hội việt nam 2021-2025</p>
+            <h1 class="text-3xl md:text-4xl font-bold text-blue-900 mt-2">BÁO CÁO TỔNG QUAN KINH TẾ XÃ HỘI VIỆT NAM GIAI ĐOẠN 2021 - 2025</h1>
+        </header>
+
+        <!-- Table of Contents -->
+        <nav class="bg-white p-6 rounded-lg shadow-md mb-10">
+            <h2 class="text-2xl font-bold text-blue-800 mb-4">Mục lục</h2>
+            <ul class="space-y-2 list-decimal list-inside">
+                <li><a href="#gdp" class="text-blue-600 hover:underline">Tổng sản phẩm trong nước (GDP)</a></li>
+                <li><a href="#cpi" class="text-blue-600 hover:underline">Chỉ số giá tiêu dùng (CPI)</a></li>
+                <li><a href="#iip" class="text-blue-600 hover:underline">Chỉ số sản xuất công nghiệp (IIP)</a></li>
+                <li><a href="#retail" class="text-blue-600 hover:underline">Tổng mức bán lẻ hàng hóa và doanh thu dịch vụ tiêu dùng</a></li>
+                <li><a href="#tourism" class="text-blue-600 hover:underline">Khách quốc tế đến Việt Nam</a></li>
+                <li><a href="#fdi" class="text-blue-600 hover:underline">Vốn đầu tư trực tiếp nước ngoài (FDI) thực hiện</a></li>
+                <li><a href="#trade" class="text-blue-600 hover:underline">Cán cân thương mại hàng hóa</a></li>
+                <li><a href="#business" class="text-blue-600 hover:underline">Số doanh nghiệp thành lập mới</a></li>
+                <li><a href="#unemployment" class="text-blue-600 hover:underline">Tỷ lệ thất nghiệp trong độ tuổi lao động</a></li>
+                <li><a href="#budget" class="text-blue-600 hover:underline">Thu ngân sách Nhà nước</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content - Charts -->
+        <main>
+            <!-- 1. GDP -->
+            <section id="gdp" class="bg-white p-6 rounded-lg shadow-md mb-8 scroll-mt-20">
+                <h2 class="text-2xl font-bold text-blue-800 mb-4">1. Tổng sản phẩm trong nước (GDP)</h2>
+                <h3 class="text-lg font-semibold text-gray-700 mb-4">Biểu đồ 1: Tốc độ tăng trưởng GDP so với cùng kỳ năm trước (%)</h3>
+                <div class="chart-container mb-6">
+                    <canvas id="gdpChart"></canvas>
+                </div>
+                <div class="mb-4">
+                    <p>Tốc độ tăng trưởng GDP của Việt Nam cho thấy sự phục hồi mạnh mẽ sau giai đoạn ảnh hưởng bởi đại dịch Covid-19 trong năm 2021. Nền kinh tế đã bật tăng trở lại ấn tượng trong năm 2022, đạt đỉnh vào Quý III/2022 (+13.67%). Mặc dù có sự điều chỉnh chậm lại trong năm 2023, nhưng đã nhanh chóng lấy lại đà tăng trưởng vững chắc trong năm 2024 và tiếp tục duy trì mức tăng trưởng cao, ổn định trong 9 tháng đầu năm 2025.</p>
+                </div>
+                <h4 class="font-semibold mb-2">Bảng số liệu 1: Tốc độ tăng trưởng GDP theo quý (%)</h4>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full bg-white border border-gray-200 text-center">
+                        <thead>
+                            <tr class="bg-gray-100">
+                                <th class="py-2 px-4 border-b">Giai đoạn</th>
+                                <th class="py-2 px-4 border-b">2021</th>
+                                <th class="py-2 px-4 border-b">2022</th>
+                                <th class="py-2 px-4 border-b">2023</th>
+                                <th class="py-2 px-4 border-b">2024</th>
+                                <th class="py-2 px-4 border-b">2025</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="py-2 px-4 border-b font-medium">Quý I</td><td class="py-2 px-4 border-b">4.48</td><td class="py-2 px-4 border-b">5.03</td><td class="py-2 px-4 border-b">3.32</td><td class="py-2 px-4 border-b">5.66</td><td class="py-2 px-4 border-b">6.93</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2 px-4 border-b font-medium">Quý II</td><td class="py-2 px-4 border-b">6.61</td><td class="py-2 px-4 border-b">7.72</td><td class="py-2 px-4 border-b">4.14</td><td class="py-2 px-4 border-b">6.93</td><td class="py-2 px-4 border-b">7.96</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2 px-4 border-b font-medium">Quý III</td><td class="py-2 px-4 border-b">-6.17</td><td class="py-2 px-4 border-b">13.67</td><td class="py-2 px-4 border-b">5.33</td><td class="py-2 px-4 border-b">7.40</td><td class="py-2 px-4 border-b">8.23</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2 px-4 border-b font-medium">Quý IV</td><td class="py-2 px-4 border-b">5.22</td><td class="py-2 px-4 border-b">5.92</td><td class="py-2 px-4 border-b">6.72</td><td class="py-2 px-4 border-b">7.55</td><td class="py-2 px-4 border-b">-</td>
+                            </tr>
+                            <tr class="bg-gray-50">
+                                <td class="py-2 px-4 border-b font-bold">Cả năm</td><td class="py-2 px-4 border-b font-bold">2.58</td><td class="py-2 px-4 border-b font-bold">8.02</td><td class="py-2 px-4 border-b font-bold">5.05</td><td class="py-2 px-4 border-b font-bold">7.09</td><td class="py-2 px-4 border-b font-bold">-</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-xs text-gray-500 mt-4"><i>Ghi chú: Số liệu năm 2025 tính đến hết Quý III.</i></p>
+                <p class="text-xs text-gray-500 mt-1"><i>Nguồn: Tổng hợp từ các Báo cáo KT-XH của Tổng cục Thống kê.</i></p>
+            </section>
+            
+            <!-- 2. CPI -->
+            <section id="cpi" class="bg-white p-6 rounded-lg shadow-md mb-8 scroll-mt-20">
+                <h2 class="text-2xl font-bold text-blue-800 mb-4">2. Chỉ số giá tiêu dùng (CPI)</h2>
+                <h3 class="text-lg font-semibold text-gray-700 mb-4">Biểu đồ 2: Tốc độ tăng CPI bình quân so với cùng kỳ năm trước (%)</h3>
+                <div class="chart-container mb-6">
+                    <canvas id="cpiChart"></canvas>
+                </div>
+                 <div class="mb-4">
+                    <p>Lạm phát của Việt Nam được kiểm soát tốt trong suốt giai đoạn. Mức tăng CPI bình quân năm 2021 khá thấp (1.84%). Giai đoạn 2022-2024 chứng kiến áp lực lạm phát gia tăng, nhưng vẫn được giữ trong ngưỡng mục tiêu. Đến năm 2025, lạm phát tiếp tục được duy trì ở mức ổn định.</p>
+                </div>
+                <h4 class="font-semibold mb-2">Bảng số liệu 2: Tốc độ tăng CPI bình quân (%)</h4>
+                 <div class="overflow-x-auto">
+                    <table class="min-w-full bg-white border border-gray-200 text-center">
+                        <thead>
+                            <tr class="bg-gray-100">
+                                <th class="py-2 px-4 border-b">Giai đoạn</th>
+                                <th class="py-2 px-4 border-b">2021</th>
+                                <th class="py-2 px-4 border-b">2022</th>
+                                <th class="py-2 px-4 border-b">2023</th>
+                                <th class="py-2 px-4 border-b">2024</th>
+                                <th class="py-2 px-4 border-b">2025</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                             <tr class="bg-gray-50">
+                                <td class="py-2 px-4 border-b font-bold">Cả năm</td><td class="py-2 px-4 border-b font-bold">1.84</td><td class="py-2 px-4 border-b font-bold">3.15</td><td class="py-2 px-4 border-b font-bold">3.25</td><td class="py-2 px-4 border-b font-bold">3.63</td><td class="py-2 px-4 border-b font-bold">-</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                 <p class="text-xs text-gray-500 mt-1"><i>Nguồn: Tổng hợp từ các Báo cáo KT-XH của Tổng cục Thống kê.</i></p>
+            </section>
+
+            <!-- 3. IIP -->
+            <section id="iip" class="bg-white p-6 rounded-lg shadow-md mb-8 scroll-mt-20">
+                <h2 class="text-2xl font-bold text-blue-800 mb-4">3. Chỉ số sản xuất công nghiệp (IIP)</h2>
+                <h3 class="text-lg font-semibold text-gray-700 mb-4">Biểu đồ 3: Tốc độ tăng/giảm IIP so với cùng kỳ năm trước (%)</h3>
+                <div class="chart-container mb-6">
+                    <canvas id="iipChart"></canvas>
+                </div>
+                 <div class="mb-4">
+                    <p>Ngành công nghiệp đã cho thấy khả năng phục hồi ấn tượng. Sau giai đoạn khó khăn năm 2021, IIP tăng trưởng mạnh mẽ trở lại vào năm 2022. Mặc dù năm 2023 có sự chững lại, nhưng từ năm 2024 và 9 tháng đầu năm 2025, sản xuất công nghiệp đã lấy lại đà tăng trưởng cao.</p>
+                </div>
+                <h4 class="font-semibold mb-2">Bảng số liệu 3: Tốc độ tăng/giảm IIP (%)</h4>
+                 <div class="overflow-x-auto">
+                     <table class="min-w-full bg-white border border-gray-200 text-center">
+                         <thead>
+                            <tr class="bg-gray-100">
+                                <th class="py-2 px-4 border-b">Giai đoạn</th>
+                                <th class="py-2 px-4 border-b">2021</th>
+                                <th class="py-2 px-4 border-b">2022</th>
+                                <th class="py-2 px-4 border-b">2023</th>
+                                <th class="py-2 px-4 border-b">2024</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                             <tr class="bg-gray-50">
+                                <td class="py-2 px-4 border-b font-bold">Cả năm</td><td class="py-2 px-4 border-b font-bold">4.8</td><td class="py-2 px-4 border-b font-bold">7.8</td><td class="py-2 px-4 border-b font-bold">1.5</td><td class="py-2 px-4 border-b font-bold">8.4</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                 <p class="text-xs text-gray-500 mt-1"><i>Nguồn: Tổng hợp từ các Báo cáo KT-XH của Tổng cục Thống kê.</i></p>
+            </section>
+            
+            <!-- 4. Retail -->
+            <section id="retail" class="bg-white p-6 rounded-lg shadow-md mb-8 scroll-mt-20">
+                <h2 class="text-2xl font-bold text-blue-800 mb-4">4. Tổng mức bán lẻ hàng hóa và doanh thu dịch vụ tiêu dùng</h2>
+                <h3 class="text-lg font-semibold text-gray-700 mb-4">Biểu đồ 4: Tốc độ tăng so với cùng kỳ năm trước (%)</h3>
+                <div class="chart-container mb-6">
+                    <canvas id="retailChart"></canvas>
+                </div>
+                <div class="mb-4">
+                    <p>Tiêu dùng nội địa là một trụ đỡ quan trọng. Sau sự sụt giảm trong năm 2021, sức mua đã phục hồi bùng nổ vào năm 2022 (+19.8%) và tiếp tục duy trì đà tăng trưởng ổn định ở mức cao trong các năm tiếp theo.</p>
+                </div>
+                <h4 class="font-semibold mb-2">Bảng số liệu 4: Tốc độ tăng (%)</h4>
+                <div class="overflow-x-auto">
+                     <table class="min-w-full bg-white border border-gray-200 text-center">
+                        <thead>
+                            <tr class="bg-gray-100">
+                                <th class="py-2 px-4 border-b">Giai đoạn</th>
+                                <th class="py-2 px-4 border-b">2021</th>
+                                <th class="py-2 px-4 border-b">2022</th>
+                                <th class="py-2 px-4 border-b">2023</th>
+                                <th class="py-2 px-4 border-b">2024</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                             <tr class="bg-gray-50">
+                                <td class="py-2 px-4 border-b font-bold">Cả năm</td><td class="py-2 px-4 border-b font-bold">-3.8</td><td class="py-2 px-4 border-b font-bold">19.8</td><td class="py-2 px-4 border-b font-bold">9.6</td><td class="py-2 px-4 border-b font-bold">9.0</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                 <p class="text-xs text-gray-500 mt-1"><i>Nguồn: Tổng hợp từ các Báo cáo KT-XH của Tổng cục Thống kê.</i></p>
+            </section>
+
+            <!-- 5. Tourism -->
+            <section id="tourism" class="bg-white p-6 rounded-lg shadow-md mb-8 scroll-mt-20">
+                <h2 class="text-2xl font-bold text-blue-800 mb-4">5. Khách quốc tế đến Việt Nam</h2>
+                <h3 class="text-lg font-semibold text-gray-700 mb-4">Biểu đồ 5: Lượng khách quốc tế đến Việt Nam (Nghìn lượt người)</h3>
+                <div class="chart-container mb-6">
+                    <canvas id="tourismChart"></canvas>
+                </div>
+                <div class="mb-4">
+                    <p>Ngành du lịch đã có sự phục hồi ngoạn mục. Từ mức rất thấp trong năm 2021, lượng khách quốc tế đã tăng vọt từ năm 2022 và tiếp tục tăng trưởng mạnh mẽ, cho thấy hiệu quả của các chính sách mở cửa.</p>
+                </div>
+                <h4 class="font-semibold mb-2">Bảng số liệu 5: Khách quốc tế (Nghìn lượt người)</h4>
+                <div class="overflow-x-auto">
+                     <table class="min-w-full bg-white border border-gray-200 text-center">
+                        <thead>
+                            <tr class="bg-gray-100">
+                                <th class="py-2 px-4 border-b">Giai đoạn</th>
+                                <th class="py-2 px-4 border-b">2021</th>
+                                <th class="py-2 px-4 border-b">2022</th>
+                                <th class="py-2 px-4 border-b">2023</th>
+                                <th class="py-2 px-4 border-b">2024</th>
+                                <th class="py-2 px-4 border-b">9T 2025</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                             <tr class="bg-gray-50">
+                                <td class="py-2 px-4 border-b font-bold">Tổng</td><td class="py-2 px-4 border-b font-bold">157.3</td><td class="py-2 px-4 border-b font-bold">3,661.2</td><td class="py-2 px-4 border-b font-bold">12,602.4</td><td class="py-2 px-4 border-b font-bold">17,583.9</td><td class="py-2 px-4 border-b font-bold">15,435.6</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                 <p class="text-xs text-gray-500 mt-1"><i>Nguồn: Tổng hợp từ các Báo cáo KT-XH của Tổng cục Thống kê.</i></p>
+            </section>
+
+             <!-- 6. FDI -->
+            <section id="fdi" class="bg-white p-6 rounded-lg shadow-md mb-8 scroll-mt-20">
+                <h2 class="text-2xl font-bold text-blue-800 mb-4">6. Vốn đầu tư trực tiếp nước ngoài (FDI) thực hiện</h2>
+                <h3 class="text-lg font-semibold text-gray-700 mb-4">Biểu đồ 6: Vốn FDI thực hiện (Tỷ USD)</h3>
+                <div class="chart-container mb-6">
+                    <canvas id="fdiChart"></canvas>
+                </div>
+                <div class="mb-4">
+                    <p>Dòng vốn FDI thực hiện cho thấy sự tin tưởng của các nhà đầu tư. Sau năm 2021 ổn định, vốn FDI thực hiện đã tăng trưởng mạnh mẽ và liên tục lập kỷ lục mới qua các năm.</p>
+                </div>
+                <h4 class="font-semibold mb-2">Bảng số liệu 6: Vốn FDI thực hiện (Tỷ USD)</h4>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full bg-white border border-gray-200 text-center">
+                       <thead>
+                            <tr class="bg-gray-100">
+                                <th class="py-2 px-4 border-b">Giai đoạn</th>
+                                <th class="py-2 px-4 border-b">2021</th>
+                                <th class="py-2 px-4 border-b">2022</th>
+                                <th class="py-2 px-4 border-b">2023</th>
+                                <th class="py-2 px-4 border-b">2024</th>
+                                <th class="py-2 px-4 border-b">9T 2025</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                             <tr class="bg-gray-50">
+                                <td class="py-2 px-4 border-b font-bold">Tổng</td><td class="py-2 px-4 border-b font-bold">19.74</td><td class="py-2 px-4 border-b font-bold">22.40</td><td class="py-2 px-4 border-b font-bold">23.18</td><td class="py-2 px-4 border-b font-bold">25.35</td><td class="py-2 px-4 border-b font-bold">18.80</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-xs text-gray-500 mt-1"><i>Nguồn: Tổng hợp từ các Báo cáo KT-XH của Tổng cục Thống kê.</i></p>
+            </section>
+
+            <!-- 7. Trade Balance -->
+            <section id="trade" class="bg-white p-6 rounded-lg shadow-md mb-8 scroll-mt-20">
+                <h2 class="text-2xl font-bold text-blue-800 mb-4">7. Cán cân thương mại hàng hóa</h2>
+                <h3 class="text-lg font-semibold text-gray-700 mb-4">Biểu đồ 7: Cán cân thương mại hàng hóa (Tỷ USD)</h3>
+                <div class="chart-container mb-6">
+                    <canvas id="tradeChart"></canvas>
+                </div>
+                 <div class="mb-4">
+                    <p>Việt Nam liên tục duy trì thặng dư thương mại trong suốt giai đoạn 2021-2025. Mức xuất siêu đạt đỉnh vào năm 2023 với 28 tỷ USD, cho thấy năng lực xuất khẩu và khả năng cạnh tranh của hàng hóa Việt Nam.</p>
+                </div>
+                <h4 class="font-semibold mb-2">Bảng số liệu 7: Cán cân thương mại (Tỷ USD)</h4>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full bg-white border border-gray-200 text-center">
+                       <thead>
+                            <tr class="bg-gray-100">
+                                <th class="py-2 px-4 border-b">Giai đoạn</th>
+                                <th class="py-2 px-4 border-b">2021</th>
+                                <th class="py-2 px-4 border-b">2022</th>
+                                <th class="py-2 px-4 border-b">2023</th>
+                                <th class="py-2 px-4 border-b">2024</th>
+                                <th class="py-2 px-4 border-b">9T 2025</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                             <tr class="bg-gray-50">
+                                <td class="py-2 px-4 border-b font-bold">Cả năm/Lũy kế</td><td class="py-2 px-4 border-b font-bold">4.00</td><td class="py-2 px-4 border-b font-bold">11.20</td><td class="py-2 px-4 border-b font-bold">28.00</td><td class="py-2 px-4 border-b font-bold">24.77</td><td class="py-2 px-4 border-b font-bold">16.82</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                 <p class="text-xs text-gray-500 mt-1"><i>Nguồn: Tổng hợp từ các Báo cáo KT-XH của Tổng cục Thống kê.</i></p>
+            </section>
+
+            <!-- 8. New Businesses -->
+            <section id="business" class="bg-white p-6 rounded-lg shadow-md mb-8 scroll-mt-20">
+                <h2 class="text-2xl font-bold text-blue-800 mb-4">8. Số doanh nghiệp thành lập mới</h2>
+                <h3 class="text-lg font-semibold text-gray-700 mb-4">Biểu đồ 8: Số doanh nghiệp đăng ký thành lập mới (Nghìn doanh nghiệp)</h3>
+                <div class="chart-container mb-6">
+                    <canvas id="businessChart"></canvas>
+                </div>
+                <div class="mb-4">
+                    <p>Số lượng doanh nghiệp thành lập mới cho thấy sức sống của nền kinh tế. Sau giai đoạn 2021-2023 có phần biến động, số doanh nghiệp thành lập mới đã tăng trưởng trở lại và bùng nổ trong 9 tháng đầu năm 2025.</p>
+                </div>
+                <h4 class="font-semibold mb-2">Bảng số liệu 8: Số doanh nghiệp (Nghìn)</h4>
+                <div class="overflow-x-auto">
+                     <table class="min-w-full bg-white border border-gray-200 text-center">
+                       <thead>
+                            <tr class="bg-gray-100">
+                                <th class="py-2 px-4 border-b">Giai đoạn</th>
+                                <th class="py-2 px-4 border-b">2021</th>
+                                <th class="py-2 px-4 border-b">2022</th>
+                                <th class="py-2 px-4 border-b">2023</th>
+                                <th class="py-2 px-4 border-b">2024</th>
+                                <th class="py-2 px-4 border-b">9T 2025</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                             <tr class="bg-gray-50">
+                                <td class="py-2 px-4 border-b font-bold">Cả năm/Lũy kế</td><td class="py-2 px-4 border-b font-bold">116.8</td><td class="py-2 px-4 border-b font-bold">148.5</td><td class="py-2 px-4 border-b font-bold">159.3</td><td class="py-2 px-4 border-b font-bold">157.2</td><td class="py-2 px-4 border-b font-bold">145.0</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-xs text-gray-500 mt-1"><i>Nguồn: Tổng hợp từ các Báo cáo KT-XH của Tổng cục Thống kê.</i></p>
+            </section>
+
+            <!-- 9. Unemployment -->
+            <section id="unemployment" class="bg-white p-6 rounded-lg shadow-md mb-8 scroll-mt-20">
+                <h2 class="text-2xl font-bold text-blue-800 mb-4">9. Tỷ lệ thất nghiệp trong độ tuổi lao động</h2>
+                <h3 class="text-lg font-semibold text-gray-700 mb-4">Biểu đồ 9: Tỷ lệ thất nghiệp trong độ tuổi lao động (%)</h3>
+                <div class="chart-container mb-6">
+                    <canvas id="unemploymentChart"></canvas>
+                </div>
+                <div class="mb-4">
+                    <p>Thị trường lao động đã vượt qua giai đoạn khó khăn nhất vào năm 2021. Kể từ năm 2022, tỷ lệ thất nghiệp liên tục giảm và duy trì ở mức thấp, ổn định, cho thấy sự phục hồi vững chắc của các hoạt động kinh tế.</p>
+                </div>
+                <h4 class="font-semibold mb-2">Bảng số liệu 9: Tỷ lệ thất nghiệp theo quý (%)</h4>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full bg-white border border-gray-200 text-center">
+                        <thead>
+                            <tr class="bg-gray-100">
+                                <th class="py-2 px-4 border-b">Giai đoạn</th>
+                                <th class="py-2 px-4 border-b">2021</th>
+                                <th class="py-2 px-4 border-b">2022</th>
+                                <th class="py-2 px-4 border-b">2023</th>
+                                <th class="py-2 px-4 border-b">Q3 2024</th>
+                                <th class="py-2 px-4 border-b">Q3 2025</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                             <tr><td class="py-2 px-4 border-b font-medium">Quý I</td><td class="py-2 px-4 border-b">2.42</td><td class="py-2 px-4 border-b">2.46</td><td class="py-2 px-4 border-b">2.25</td><td class="py-2 px-4 border-b">2.24</td><td class="py-2 px-4 border-b">2.20</td></tr>
+                             <tr><td class="py-2 px-4 border-b font-medium">Quý II</td><td class="py-2 px-4 border-b">2.62</td><td class="py-2 px-4 border-b">2.32</td><td class="py-2 px-4 border-b">2.30</td><td class="py-2 px-4 border-b">2.29</td><td class="py-2 px-4 border-b">2.24</td></tr>
+                             <tr><td class="py-2 px-4 border-b font-medium">Quý III</td><td class="py-2 px-4 border-b">3.98</td><td class="py-2 px-4 border-b">2.28</td><td class="py-2 px-4 border-b">2.30</td><td class="py-2 px-4 border-b">2.24</td><td class="py-2 px-4 border-b">2.22</td></tr>
+                             <tr><td class="py-2 px-4 border-b font-medium">Quý IV</td><td class="py-2 px-4 border-b">3.56</td><td class="py-2 px-4 border-b">2.32</td><td class="py-2 px-4 border-b">2.26</td><td class="py-2 px-4 border-b">-</td><td class="py-2 px-4 border-b">-</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-xs text-gray-500 mt-1"><i>Nguồn: Tổng hợp từ các Báo cáo KT-XH của Tổng cục Thống kê.</i></p>
+            </section>
+            
+            <!-- 10. State Budget -->
+            <section id="budget" class="bg-white p-6 rounded-lg shadow-md mb-8 scroll-mt-20">
+                <h2 class="text-2xl font-bold text-blue-800 mb-4">10. Thu ngân sách Nhà nước</h2>
+                <h3 class="text-lg font-semibold text-gray-700 mb-4">Biểu đồ 10: Thu ngân sách Nhà nước (Nghìn tỷ đồng)</h3>
+                <div class="chart-container mb-6">
+                    <canvas id="budgetChart"></canvas>
+                </div>
+                 <div class="mb-4">
+                    <p>Thu ngân sách Nhà nước ghi nhận sự tăng trưởng ấn tượng và bền vững qua các năm, phản ánh sự phục hồi và mở rộng của các hoạt động kinh tế. Con số thu 9 tháng năm 2025 đã vượt qua tổng thu của cả năm 2022.</p>
+                </div>
+                <h4 class="font-semibold mb-2">Bảng số liệu 10: Thu ngân sách (Nghìn tỷ đồng)</h4>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full bg-white border border-gray-200 text-center">
+                       <thead>
+                            <tr class="bg-gray-100">
+                                <th class="py-2 px-4 border-b">Giai đoạn</th>
+                                <th class="py-2 px-4 border-b">2021</th>
+                                <th class="py-2 px-4 border-b">2022</th>
+                                <th class="py-2 px-4 border-b">2023</th>
+                                <th class="py-2 px-4 border-b">2024</th>
+                                <th class="py-2 px-4 border-b">9T 2025</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                             <tr class="bg-gray-50">
+                                <td class="py-2 px-4 border-b font-bold">Cả năm/Lũy kế</td><td class="py-2 px-4 border-b font-bold">1,523.4</td><td class="py-2 px-4 border-b font-bold">1,784.8</td><td class="py-2 px-4 border-b font-bold">1,717.8</td><td class="py-2 px-4 border-b font-bold">2,037.5</td><td class="py-2 px-4 border-b font-bold">1,926.0</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                 <p class="text-xs text-gray-500 mt-1"><i>Nguồn: Tổng hợp từ các Báo cáo KT-XH của Tổng cục Thống kê.</i></p>
+            </section>
+        </main>
+        
+        <!-- Footer -->
+        <footer class="bg-white p-6 rounded-lg shadow-md mt-10">
+            <div class="mb-6">
+                <h3 class="text-xl font-bold text-blue-800 mb-2">Danh mục trích dẫn</h3>
+                 <ol class="list-decimal list-inside text-sm text-gray-600">
+                    <li>Báo cáo tình hình Kinh tế - Xã hội năm 2021, Tổng cục Thống kê.</li>
+                    <li>Báo cáo tình hình Kinh tế - Xã hội năm 2022, Tổng cục Thống kê.</li>
+                    <li>Báo cáo tình hình Kinh tế - Xã hội năm 2023, Tổng cục Thống kê.</li>
+                    <li>Báo cáo tình hình Kinh tế - Xã hội năm 2024, Tổng cục Thống kê.</li>
+                    <li>Báo cáo tình hình Kinh tế - Xã hội 9 tháng năm 2025, Cục Thống kê.</li>
+                </ol>
+            </div>
+             <div>
+                <h3 class="text-xl font-bold text-blue-800 mb-2">Danh mục Knowledge</h3>
+                 <ul class="list-disc list-inside text-sm text-gray-600">
+                    <li>251009_BC KTXH_2021</li>
+                    <li>251009_BC KTXH_2022</li>
+                    <li>251009_BC KTXH_2023</li>
+                    <li>251009_BC KTXH_2024</li>
+                    <li>251009_BC KTXH_2025</li>
+                </ul>
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Chart 1: GDP
+            const gdpCtx = document.getElementById('gdpChart').getContext('2d');
+            new Chart(gdpCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Q1', 'Q2', 'Q3', 'Q4'],
+                    datasets: [
+                        { type: 'line', label: 'Cả năm', data: [2.58, 8.02, 5.05, 7.09], borderColor: '#ef4444', tension: 0.1, fill: false, borderWidth: 3 },
+                        { label: '2021', data: [4.48, 6.61, -6.17, 5.22], backgroundColor: '#d1d5db' },
+                        { label: '2022', data: [5.03, 7.72, 13.67, 5.92], backgroundColor: '#9ca3af' },
+                        { label: '2023', data: [3.32, 4.14, 5.33, 6.72], backgroundColor: '#6b7280' },
+                        { label: '2024', data: [5.66, 6.93, 7.40, 7.55], backgroundColor: '#3b82f6' },
+                        { label: '2025 (9T)', data: [6.93, 7.96, 8.23], backgroundColor: '#1d4ed8' }
+                    ]
+                },
+                options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, title: { display: true, text: '(%)' } } } }
+            });
+            
+            // Chart 2: CPI
+            const cpiCtx = document.getElementById('cpiChart').getContext('2d');
+            new Chart(cpiCtx, {
+                type: 'line',
+                data: {
+                    labels: ['2021', '2022', '2023', '2024'],
+                    datasets: [{
+                        label: 'CPI bình quân cả năm (%)',
+                        data: [1.84, 3.15, 3.25, 3.63],
+                        borderColor: '#16a34a',
+                        backgroundColor: 'rgba(22, 163, 74, 0.1)',
+                        fill: true,
+                        tension: 0.1
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, title: { display: true, text: '(%)' } } } }
+            });
+
+            // Chart 3: IIP
+            const iipCtx = document.getElementById('iipChart').getContext('2d');
+            new Chart(iipCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['2021', '2022', '2023', '2024'],
+                    datasets: [{
+                        label: 'Tăng trưởng IIP cả năm (%)',
+                        data: [4.8, 7.8, 1.5, 8.4],
+                        backgroundColor: ['#f97316', '#ea580c', '#c2410c', '#9a3412']
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, title: { display: true, text: '(%)' } } } }
+            });
+
+            // Chart 4: Retail
+            const retailCtx = document.getElementById('retailChart').getContext('2d');
+            new Chart(retailCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['2021', '2022', '2023', '2024'],
+                    datasets: [{
+                        label: 'Tốc độ tăng trưởng (%)',
+                        data: [-3.8, 19.8, 9.6, 9.0],
+                        backgroundColor: ['#facc15', '#eab308', '#ca8a04', '#a16207']
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, title: { display: true, text: '(%)' } } } }
+            });
+
+            // Chart 5: Tourism
+            const tourismCtx = document.getElementById('tourismChart').getContext('2d');
+            new Chart(tourismCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['2021', '2022', '2023', '2024', '9T 2025'],
+                    datasets: [{
+                        label: 'Lượng khách (Nghìn lượt người)',
+                        data: [157.3, 3661.2, 12602.4, 17583.9, 15435.6],
+                        backgroundColor: '#0ea5e9'
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, title: { display: true, text: '(Nghìn lượt)' } } } }
+            });
+
+            // Chart 6: FDI
+            const fdiCtx = document.getElementById('fdiChart').getContext('2d');
+            new Chart(fdiCtx, {
+                type: 'line',
+                data: {
+                    labels: ['2021', '2022', '2023', '2024', '9T 2025'],
+                    datasets: [{
+                        label: 'Vốn FDI thực hiện (Tỷ USD)',
+                        data: [19.74, 22.40, 23.18, 25.35, 18.80],
+                        borderColor: '#8b5cf6',
+                        backgroundColor: 'rgba(139, 92, 246, 0.1)',
+                        fill: true
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, title: { display: true, text: '(Tỷ USD)' } } } }
+            });
+
+            // Chart 7: Trade Balance
+            const tradeCtx = document.getElementById('tradeChart').getContext('2d');
+            new Chart(tradeCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['2021', '2022', '2023', '2024', '9T 2025'],
+                    datasets: [{
+                        label: 'Cán cân thương mại (Tỷ USD)',
+                        data: [4.00, 11.20, 28.00, 24.77, 16.82],
+                        backgroundColor: '#10b981'
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, title: { display: true, text: '(Tỷ USD)' } } } }
+            });
+            
+            // Chart 8: New Businesses
+            const businessCtx = document.getElementById('businessChart').getContext('2d');
+            new Chart(businessCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['2021', '2022', '2023', '2024', '9T 2025'],
+                    datasets: [{
+                        label: 'Số doanh nghiệp (Nghìn)',
+                        data: [116.8, 148.5, 159.3, 157.2, 145.0],
+                        backgroundColor: '#6366f1'
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, title: { display: true, text: '(Nghìn doanh nghiệp)' } } } }
+            });
+
+            // Chart 9: Unemployment
+            const unemploymentCtx = document.getElementById('unemploymentChart').getContext('2d');
+            new Chart(unemploymentCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Q1 21', 'Q2 21', 'Q3 21', 'Q4 21', 'Q1 22', 'Q2 22', 'Q3 22', 'Q4 22', 'Q1 23', 'Q2 23', 'Q3 23', 'Q4 23', 'Q3 24', 'Q3 25'],
+                    datasets: [{
+                        label: 'Tỷ lệ thất nghiệp (%)',
+                        data: [2.42, 2.62, 3.98, 3.56, 2.46, 2.32, 2.28, 2.32, 2.25, 2.30, 2.30, 2.26, 2.24, 2.22],
+                        borderColor: '#f43f5e',
+                        tension: 0.1
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, title: { display: true, text: '(%)' } } } }
+            });
+            
+            // Chart 10: State Budget
+            const budgetCtx = document.getElementById('budgetChart').getContext('2d');
+            new Chart(budgetCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['2021', '2022', '2023', '2024', '9T 2025'],
+                    datasets: [{
+                        label: 'Thu ngân sách (Nghìn tỷ đồng)',
+                        data: [1523.4, 1784.8, 1717.8, 2037.5, 1926.0],
+                        backgroundColor: '#0891b2'
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, title: { display: true, text: '(Nghìn tỷ đồng)' } } } }
+            });
+
+        });
+    </script>
+</body>
+</html>

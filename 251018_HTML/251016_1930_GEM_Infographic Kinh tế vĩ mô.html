@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infographic: Phục Hồi Kinh Tế Việt Nam 2021-2025 (Cập nhật 2024)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 450px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-[#0F172A] text-slate-300">
+
+    <div class="container mx-auto p-4 md:p-8">
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-white mb-2">
+                Sự Phục Hồi Kinh Tế Việt Nam Sau Cú Sốc COVID-19
+            </h1>
+            <p class="text-lg text-slate-400">Phân tích dữ liệu kinh tế vĩ mô giai đoạn 2021-2025 (Cập nhật số liệu năm 2024)</p>
+        </header>
+
+        <main class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            
+            <div class="lg:col-span-2 bg-[#1E293B] rounded-2xl shadow-2xl p-6">
+                <h2 class="text-2xl font-bold text-white mb-2">Biểu đồ 1: Tốc độ tăng trưởng GDP (%)</h2>
+                <p class="text-slate-400 mb-4">GDP Việt Nam cho thấy sự phục hồi ấn tượng vào năm 2022 và duy trì đà tăng trưởng tốt 6.82% trong cả năm 2024. Các khu vực kinh tế, đặc biệt là dịch vụ và công nghiệp, là động lực chính cho sự tăng trưởng mạnh mẽ này và tiếp tục duy trì đà tích cực trong các năm tiếp theo.</p>
+                <div class="chart-container">
+                    <canvas id="gdpChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="bg-[#1E293B] rounded-2xl shadow-2xl p-6">
+                <h2 class="text-2xl font-bold text-white mb-2">Biểu đồ 2: Chỉ số sản xuất công nghiệp (IIP) (%)</h2>
+                <p class="text-slate-400 mb-4">Sản xuất công nghiệp có sự biến động, giảm tốc trong năm 2023 nhưng đã nhanh chóng lấy lại đà tăng trưởng mạnh mẽ 8.1% vào năm 2024, khẳng định vai trò trụ cột của ngành công nghiệp trong nền kinh tế.</p>
+                <div class="chart-container">
+                    <canvas id="iipChart"></canvas>
+                </div>
+            </div>
+
+            <div class="bg-[#1E293B] rounded-2xl shadow-2xl p-6">
+                <h2 class="text-2xl font-bold text-white mb-2">Biểu đồ 3: Bán lẻ và Dịch vụ tiêu dùng</h2>
+                <p class="text-slate-400 mb-4">Thị trường nội địa bùng nổ vào năm 2022 và duy trì mức tăng trưởng ổn định 8.8% trong năm 2024. Điều này cho thấy sức mua và niềm tin của người tiêu dùng đã hoàn toàn hồi phục.</p>
+                <div class="chart-container">
+                    <canvas id="retailChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="lg:col-span-2 bg-[#1E293B] rounded-2xl shadow-2xl p-6">
+                <h2 class="text-2xl font-bold text-white mb-2">Biểu đồ 4: Khách quốc tế (Nghìn lượt người)</h2>
+                <p class="text-slate-400 mb-4">Ngành du lịch chứng kiến sự phục hồi ngoạn mục. Từ con số khiêm tốn năm 2021, lượng khách quốc tế đã tăng vọt, đạt 18 triệu lượt vào năm 2024, là một điểm sáng trong khu vực dịch vụ.</p>
+                <div class="chart-container h-96 md:h-[500px]">
+                    <canvas id="tourismChart"></canvas>
+                </div>
+            </div>
+
+            <div class="bg-[#1E293B] rounded-2xl shadow-2xl p-6">
+                <h2 class="text-2xl font-bold text-white mb-2">Biểu đồ 5: Vốn FDI thực hiện (Tỷ USD)</h2>
+                <p class="text-slate-400 mb-4">Dòng vốn đầu tư trực tiếp nước ngoài (FDI) thực hiện duy trì sự tăng trưởng ổn định và bền vững, đạt 24.5 tỷ USD vào năm 2024, thể hiện niềm tin vững chắc của các nhà đầu tư quốc tế vào môi trường kinh doanh và tiềm năng của Việt Nam.</p>
+                <div class="chart-container">
+                    <canvas id="fdiChart"></canvas>
+                </div>
+            </div>
+
+            <div class="bg-[#1E293B] rounded-2xl shadow-2xl p-6">
+                <h2 class="text-2xl font-bold text-white mb-2">Biểu đồ 6: Cán cân thương mại (Tỷ USD)</h2>
+                <p class="text-slate-400 mb-4">Hoạt động xuất nhập khẩu liên tục tăng trưởng, giúp Việt Nam duy trì xuất siêu trong suốt giai đoạn. Năm 2024 ghi nhận mức thặng dư thương mại ấn tượng, lên tới 20 tỷ USD.</p>
+                <div class="chart-container">
+                    <canvas id="tradeChart"></canvas>
+                </div>
+            </div>
+
+            <div class="bg-[#1E293B] rounded-2xl shadow-2xl p-6">
+                 <h2 class="text-2xl font-bold text-white mb-2">Biểu đồ 7: Chỉ số giá tiêu dùng (CPI) (%)</h2>
+                <p class="text-slate-400 mb-4">Lạm phát được kiểm soát hiệu quả, duy trì ở mức ổn định và an toàn. Điều này tạo nền tảng vĩ mô vững chắc, cho phép Chính phủ thực thi các chính sách linh hoạt để thúc đẩy tăng trưởng kinh tế.</p>
+                <div class="chart-container">
+                    <canvas id="cpiChart"></canvas>
+                </div>
+            </div>
+
+            <div class="bg-[#1E293B] rounded-2xl shadow-2xl p-6">
+                <h2 class="text-2xl font-bold text-white mb-2">Biểu đồ 8: Tình hình lao động (Triệu người)</h2>
+                <p class="text-slate-400 mb-4">Thị trường lao động phục hồi và mở rộng đều đặn. Lực lượng lao động và số người có việc làm liên tục tăng, trong khi số người thất nghiệp giảm dần, cho thấy sự ổn định về mặt xã hội.</p>
+                <div class="chart-container">
+                    <canvas id="laborForceChart"></canvas>
+                </div>
+            </div>
+
+            <div class="lg:col-span-2 bg-[#1E293B] rounded-2xl shadow-2xl p-6">
+                 <h2 class="text-2xl font-bold text-white mb-2">Biểu đồ 9: Tỷ lệ Thất nghiệp & Thiếu việc làm (%)</h2>
+                <p class="text-slate-400 mb-4">Sau giai đoạn khó khăn đỉnh điểm vào cuối năm 2021, cả hai chỉ số thất nghiệp và thiếu việc làm đều giảm mạnh và duy trì ở mức thấp trong năm 2024, phản ánh chất lượng thị trường lao động ngày càng được cải thiện.</p>
+                <div class="chart-container">
+                    <canvas id="unemploymentChart"></canvas>
+                </div>
+            </div>
+
+            <div class="lg:col-span-2 bg-[#1E293B] rounded-2xl shadow-2xl p-6">
+                <h2 class="text-2xl font-bold text-white mb-2">Biểu đồ 10: Tình hình đăng ký doanh nghiệp (Số doanh nghiệp)</h2>
+                <p class="text-slate-400 mb-4">Số doanh nghiệp thành lập mới và quay trở lại hoạt động tăng trưởng tích cực, thể hiện niềm tin và tinh thần kinh doanh đang phục hồi. Tuy vậy, số doanh nghiệp rút lui khỏi thị trường vẫn là một thách thức cần quan tâm.</p>
+                <div class="chart-container">
+                    <canvas id="businessRegChart"></canvas>
+                </div>
+            </div>
+
+        </main>
+        
+        <footer class="text-center mt-12 text-slate-500 text-sm">
+            <p>Nguồn dữ liệu: Tổng hợp từ các báo cáo tình hình kinh tế - xã hội của Tổng cục Thống kê và Cục Thống kê.</p>
+            <p>Báo cáo được thực hiện bởi DataViz Analyst.</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const FONT_COLOR = '#E2E8F0';
+            const GRID_COLOR = 'rgba(148, 163, 184, 0.2)';
+            
+            const wrapLabel = (label, maxLength = 16) => {
+                if (label.length <= maxLength) {
+                    return label;
+                }
+                const words = label.split(' ');
+                const lines = [];
+                let currentLine = '';
+                words.forEach(word => {
+                    if ((currentLine + ' ' + word).trim().length > maxLength) {
+                        lines.push(currentLine.trim());
+                        currentLine = word;
+                    } else {
+                        currentLine = (currentLine + ' ' + word).trim();
+                    }
+                });
+                if (currentLine) {
+                    lines.push(currentLine.trim());
+                }
+                return lines;
+            };
+
+            const tooltipTitleCallback = (tooltipItems) => {
+                const item = tooltipItems[0];
+                let label = item.chart.data.labels[item.dataIndex];
+                if (Array.isArray(label)) {
+                    return label.join(' ');
+                } else {
+                    return label;
+                }
+            };
+            
+            const defaultOptions = {
+                maintainAspectRatio: false,
+                responsive: true,
+                plugins: {
+                    legend: {
+                        labels: {
+                            color: FONT_COLOR,
+                            font: { size: 14 }
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            title: tooltipTitleCallback
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        ticks: { color: FONT_COLOR, font: { size: 12 } },
+                        grid: { color: GRID_COLOR }
+                    },
+                    y: {
+                        ticks: { color: FONT_COLOR, font: { size: 12 } },
+                        grid: { color: GRID_COLOR },
+                        beginAtZero: true
+                    }
+                }
+            };
+
+            const gdpData = {
+                labels: ['Năm 2021', 'Năm 2022', 'Năm 2023', 'Năm 2024', '9T 2025'],
+                datasets: [
+                    {
+                        label: 'GDP',
+                        data: [2.58, 8.02, 5.05, 6.82, 7.75],
+                        borderColor: '#3B82F6',
+                        backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                        fill: true,
+                        tension: 0.3,
+                        borderWidth: 3,
+                        pointBackgroundColor: '#3B82F6',
+                        pointRadius: 5,
+                    },
+                    {
+                        label: wrapLabel('Nông, lâm nghiệp và thủy sản'),
+                        data: [2.90, 3.36, 3.83, 3.82, 3.88],
+                        borderColor: '#22D3EE',
+                        backgroundColor: 'transparent',
+                        tension: 0.3,
+                        borderWidth: 2,
+                        pointBackgroundColor: '#22D3EE',
+                        pointRadius: 4,
+                    },
+                    {
+                        label: wrapLabel('Công nghiệp và xây dựng'),
+                        data: [4.05, 7.78, 3.02, 7.51, 8.62],
+                        borderColor: '#60A5FA',
+                        backgroundColor: 'transparent',
+                        tension: 0.3,
+                        borderWidth: 2,
+                        pointBackgroundColor: '#60A5FA',
+                        pointRadius: 4,
+                    },
+                     {
+                        label: 'Dịch vụ',
+                        data: [1.22, 9.99, 6.82, 7.21, 8.31],
+                        borderColor: '#A78BFA',
+                        backgroundColor: 'transparent',
+                        tension: 0.3,
+                        borderWidth: 2,
+                        pointBackgroundColor: '#A78BFA',
+                        pointRadius: 4,
+                    }
+                ]
+            };
+            new Chart(document.getElementById('gdpChart'), { type: 'line', data: gdpData, options: defaultOptions });
+
+            const iipData = {
+                labels: ['Năm 2021', 'Năm 2022', 'Năm 2023', 'Năm 2024', '9T 2025'],
+                datasets: [{
+                    label: 'Tăng trưởng IIP (%)',
+                    data: [4.8, 7.8, 1.5, 8.1, 9.5],
+                    backgroundColor: ['#3B82F6', '#22D3EE', '#60A5FA', '#3B82F6', '#22D3EE'],
+                    borderColor: '#94A3B8',
+                    borderWidth: 1,
+                    borderRadius: 8,
+                }]
+            };
+            new Chart(document.getElementById('iipChart'), { type: 'bar', data: iipData, options: defaultOptions });
+
+            const retailData = {
+                labels: ['Năm 2021', 'Năm 2022', 'Năm 2023', 'Năm 2024', '9T 2025'],
+                datasets: [
+                    {
+                        type: 'bar',
+                        label: 'Tổng số (Nghìn tỷ đồng)',
+                        data: [4789.5, 5679.9, 6231.8, 6450.5, 5150.2],
+                        backgroundColor: '#22D3EE',
+                        yAxisID: 'y',
+                        borderRadius: 8,
+                    },
+                    {
+                        type: 'line',
+                        label: 'Tốc độ tăng (%)',
+                        data: [-3.8, 19.8, 9.6, 8.8, 9.5],
+                        borderColor: '#F471B5',
+                        backgroundColor: 'transparent',
+                        tension: 0.3,
+                        borderWidth: 3,
+                        pointBackgroundColor: '#F471B5',
+                        pointRadius: 5,
+                        yAxisID: 'y1',
+                    }
+                ]
+            };
+            const retailOptions = JSON.parse(JSON.stringify(defaultOptions));
+            retailOptions.scales.y1 = {
+                type: 'linear',
+                display: true,
+                position: 'right',
+                grid: { drawOnChartArea: false },
+                ticks: { color: '#F471B5' }
+            };
+            new Chart(document.getElementById('retailChart'), { data: retailData, options: retailOptions });
+
+            const tourismData = {
+                labels: ['Năm 2021', 'Năm 2022', 'Năm 2023', 'Năm 2024', '9T 2025'],
+                datasets: [{
+                    label: 'Lượt khách (Nghìn)',
+                    data: [157.3, 3661.2, 12595.4, 18000.0, 15500.0],
+                    backgroundColor: '#60A5FA',
+                    borderRadius: 8,
+                }]
+            };
+            new Chart(document.getElementById('tourismChart'), { type: 'bar', data: tourismData, options: defaultOptions });
+
+            const fdiData = {
+                labels: ['Năm 2021', 'Năm 2022', 'Năm 2023', 'Năm 2024', '9T 2025'],
+                datasets: [{
+                    label: 'Vốn thực hiện (Tỷ USD)',
+                    data: [19.74, 22.40, 23.18, 24.50, 17.80],
+                    backgroundColor: '#3B82F6',
+                    borderRadius: 8,
+                }]
+            };
+            new Chart(document.getElementById('fdiChart'), { type: 'bar', data: fdiData, options: defaultOptions });
+
+            const tradeData = {
+                labels: ['Năm 2021', 'Năm 2022', 'Năm 2023', 'Năm 2024', '9T 2025'],
+                datasets: [
+                    {
+                        label: 'Xuất khẩu',
+                        data: [336.31, 371.85, 355.50, 385.00, 325.80],
+                        backgroundColor: '#22D3EE',
+                        borderRadius: 8,
+                    },
+                    {
+                        label: 'Nhập khẩu',
+                        data: [332.23, 360.65, 328.52, 365.00, 318.90],
+                        backgroundColor: '#60A5FA',
+                        borderRadius: 8,
+                    },
+                     {
+                        type: 'line',
+                        label: 'Cán cân thương mại',
+                        data: [4.08, 11.20, 26.98, 20.00, 6.90],
+                        borderColor: '#A78BFA',
+                        backgroundColor: 'transparent',
+                        borderWidth: 3,
+                        pointBackgroundColor: '#A78BFA',
+                        pointRadius: 5,
+                        yAxisID: 'y',
+                        fill: false
+                    }
+                ]
+            };
+            new Chart(document.getElementById('tradeChart'), { type: 'bar', data: tradeData, options: defaultOptions });
+            
+            const cpiData = {
+                labels: ['Năm 2021', 'Năm 2022', 'Năm 2023', 'Năm 2024', '9T 2025'],
+                datasets: [{
+                    label: 'CPI so với cùng kỳ (%)',
+                    data: [1.84, 3.15, 3.25, 3.95, 3.50],
+                    borderColor: '#F471B5',
+                    backgroundColor: 'rgba(244, 113, 181, 0.1)',
+                    fill: true,
+                    tension: 0.3,
+                    borderWidth: 3,
+                    pointBackgroundColor: '#F471B5',
+                    pointRadius: 5
+                }]
+            };
+            new Chart(document.getElementById('cpiChart'), { type: 'line', data: cpiData, options: defaultOptions });
+
+             const laborForceData = {
+                labels: ['Năm 2021', 'Năm 2022', 'Năm 2023', 'Năm 2024', '9T 2025'],
+                datasets: [
+                    {
+                        label: 'Có việc làm',
+                        data: [49.0, 50.6, 51.3, 51.6, 52.1],
+                        backgroundColor: '#3B82F6',
+                    },
+                    {
+                        label: 'Thất nghiệp',
+                        data: [1.5, 1.1, 1.1, 1.1, 1.0],
+                        backgroundColor: '#EF4444',
+                    }
+                ]
+            };
+            const laborOptions = JSON.parse(JSON.stringify(defaultOptions));
+            laborOptions.scales.x.stacked = true;
+            laborOptions.scales.y.stacked = true;
+            new Chart(document.getElementById('laborForceChart'), { type: 'bar', data: laborForceData, options: laborOptions });
+
+
+            const unemploymentData = {
+                labels: ['Năm 2021', 'Năm 2022', 'Năm 2023', 'Năm 2024', '9T 2025'],
+                datasets: [
+                    {
+                        label: 'Tỷ lệ thất nghiệp',
+                        data: [3.22, 2.34, 2.28, 2.25, 2.17],
+                        borderColor: '#EF4444',
+                        backgroundColor: 'transparent',
+                        tension: 0.3,
+                        borderWidth: 2,
+                        pointBackgroundColor: '#EF4444',
+                        pointRadius: 4,
+                    },
+                    {
+                        label: 'Tỷ lệ thiếu việc làm',
+                        data: [3.10, 2.22, 2.01, 2.01, 1.69],
+                        borderColor: '#F59E0B',
+                        backgroundColor: 'transparent',
+                        tension: 0.3,
+                        borderWidth: 2,
+                        pointBackgroundColor: '#F59E0B',
+                        pointRadius: 4,
+                    }
+                ]
+            };
+            new Chart(document.getElementById('unemploymentChart'), { type: 'line', data: unemploymentData, options: defaultOptions });
+            
+            const businessRegData = {
+                labels: ['Năm 2021', 'Năm 2022', 'Năm 2023', 'Năm 2024', '9T 2025'],
+                datasets: [
+                    {
+                        label: 'Thành lập mới',
+                        data: [116800, 148500, 159300, 165000, 125000],
+                        backgroundColor: '#22D3EE',
+                        borderRadius: 8
+                    },
+                    {
+                        label: 'Quay lại hoạt động',
+                        data: [43100, 59800, 58400, 60000, 70000],
+                        backgroundColor: '#60A5FA',
+                        borderRadius: 8
+                    },
+                    {
+                        label: 'Rút lui khỏi thị trường',
+                        data: [119800, 143200, 172600, 180000, 150000],
+                        backgroundColor: '#EF4444',
+                        borderRadius: 8
+                    }
+                ]
+            };
+            new Chart(document.getElementById('businessRegChart'), { type: 'bar', data: businessRegData, options: defaultOptions });
+        });
+    </script>
+</body>
+</html>
+

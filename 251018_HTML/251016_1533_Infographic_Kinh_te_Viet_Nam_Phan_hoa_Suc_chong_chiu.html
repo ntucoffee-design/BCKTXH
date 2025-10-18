@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>251016_1533_Infographic_Kinh tế Việt Nam Phân hóa và Sức chống chịu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        .chart-container {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            margin-bottom: 2rem;
+            transition: all 0.3s ease-in-out;
+        }
+        .chart-container:hover {
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -2px rgb(0 0 0 / 0.1);
+            transform: translateY(-5px);
+        }
+        .chart-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+        .chart-subtitle {
+            font-size: 0.875rem;
+            color: #64748b;
+            margin-bottom: 1.5rem;
+        }
+        .source-text {
+            font-size: 0.75rem;
+            color: #94a3b8;
+            margin-top: 1rem;
+            text-align: right;
+        }
+        .report-header {
+            background-color: #1e293b;
+            color: white;
+            padding: 2rem;
+            border-radius: 0.75rem;
+            margin-bottom: 2rem;
+        }
+        .footer-section {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 0.75rem;
+            margin-top: 2rem;
+        }
+        .footer-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 0.5rem;
+        }
+        .list-item {
+            font-size: 0.875rem;
+            color: #334155;
+            padding: 0.5rem 0;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-6 md:p-8">
+    <div class="max-w-7xl mx-auto">
+        
+        <div class="report-header text-center">
+            <p class="text-sm text-slate-300">251016_1533_QT1.1_GEM tạo Infographic biểu đồ từ dữ liệu đính kèm_Sự phân hóa và sức chống chịu kinh tế Việt Nam</p>
+            <h1 class="text-3xl font-bold mt-2 uppercase">BÁO CÁO INFOGRAPHIC: SỰ PHÂN HÓA VÀ SỨC CHỐNG CHỊU CỦA KINH TẾ VIỆT NAM 2021-2025</h1>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Biểu đồ 1 -->
+            <div class="chart-container">
+                <h3 class="chart-title">Biểu đồ 1: Kinh tế vĩ mô chính</h3>
+                <p class="chart-subtitle">Tốc độ tăng trưởng GDP và CPI bình quân hàng năm (%).</p>
+                <canvas id="chart1"></canvas>
+                <p class="source-text">Nguồn: Báo cáo tình hình kinh tế - xã hội các năm (251009_BC KTXH)</p>
+            </div>
+
+            <!-- Biểu đồ 2 -->
+            <div class="chart-container">
+                <h3 class="chart-title">Biểu đồ 2: Tốc độ tăng GDP theo Quý</h3>
+                <p class="chart-subtitle">Biến động tăng trưởng so với cùng kỳ các năm (%).</p>
+                <canvas id="chart2"></canvas>
+                <p class="source-text">Nguồn: Báo cáo tình hình kinh tế - xã hội các năm (251009_BC KTXH)</p>
+            </div>
+
+            <!-- Biểu đồ 3 -->
+            <div class="chart-container md:col-span-2">
+                <h3 class="chart-title">Biểu đồ 3: Động lực tăng trưởng theo khu vực kinh tế</h3>
+                <p class="chart-subtitle">Tốc độ tăng trưởng giá trị gia tăng của 3 khu vực kinh tế chính (%).</p>
+                <canvas id="chart3"></canvas>
+                <p class="source-text">Nguồn: Báo cáo tình hình kinh tế - xã hội các năm (251009_BC KTXH)</p>
+            </div>
+
+            <!-- Biểu đồ 4 -->
+            <div class="chart-container">
+                <h3 class="chart-title">Biểu đồ 4: Hoạt động Xuất - Nhập khẩu</h3>
+                <p class="chart-subtitle">Quy mô kim ngạch và cán cân thương mại (tỷ USD).</p>
+                <canvas id="chart4"></canvas>
+                <p class="source-text">Nguồn: Báo cáo tình hình kinh tế - xã hội các năm (251009_BC KTXH)</p>
+            </div>
+
+            <!-- Biểu đồ 5 -->
+            <div class="chart-container">
+                <h3 class="chart-title">Biểu đồ 5: Cán cân thương mại theo khu vực ("Hai tốc độ")</h3>
+                <p class="chart-subtitle">Sự đối lập giữa khu vực kinh tế trong nước và khu vực FDI (tỷ USD).</p>
+                <canvas id="chart5"></canvas>
+                <p class="source-text">Nguồn: Báo cáo tình hình kinh tế - xã hội các năm (251009_BC KTXH)</p>
+            </div>
+            
+            <!-- Biểu đồ 6 -->
+            <div class="chart-container">
+                <h3 class="chart-title">Biểu đồ 6: Sức khỏe khối Doanh nghiệp</h3>
+                <p class="chart-subtitle">Số doanh nghiệp thành lập mới và rút lui khỏi thị trường (nghìn doanh nghiệp).</p>
+                <canvas id="chart6"></canvas>
+                <p class="source-text">Nguồn: Báo cáo tình hình kinh tế - xã hội các năm (251009_BC KTXH)</p>
+            </div>
+
+            <!-- Biểu đồ 7 -->
+            <div class="chart-container">
+                <h3 class="chart-title">Biểu đồ 7: Thu hút vốn đầu tư FDI</h3>
+                <p class="chart-subtitle">Vốn đăng ký và vốn thực hiện (tỷ USD).</p>
+                <canvas id="chart7"></canvas>
+                <p class="source-text">Nguồn: Báo cáo tình hình kinh tế - xã hội các năm (251009_BC KTXH)</p>
+            </div>
+            
+            <!-- Biểu đồ 8 -->
+            <div class="chart-container">
+                <h3 class="chart-title">Biểu đồ 8: Cân đối Ngân sách Nhà nước</h3>
+                <p class="chart-subtitle">Thu, chi và bội chi ngân sách (nghìn tỷ đồng).</p>
+                <canvas id="chart8"></canvas>
+                <p class="source-text">Nguồn: Báo cáo tình hình kinh tế - xã hội các năm (251009_BC KTXH)</p>
+            </div>
+            
+            <!-- Biểu đồ 9 -->
+            <div class="chart-container">
+                <h3 class="chart-title">Biểu đồ 9: Sản xuất công nghiệp (IIP) ngành trọng điểm</h3>
+                <p class="chart-subtitle">Tốc độ tăng/giảm so với cùng kỳ (%).</p>
+                <canvas id="chart9"></canvas>
+                <p class="source-text">Nguồn: Báo cáo tình hình kinh tế - xã hội các năm (251009_BC KTXH)</p>
+            </div>
+
+            <!-- Biểu đồ 10 -->
+            <div class="chart-container md:col-span-2">
+                <h3 class="chart-title">Biểu đồ 10: Thị trường lao động</h3>
+                <p class="chart-subtitle">Tỷ lệ thất nghiệp và thiếu việc làm trong độ tuổi lao động (%).</p>
+                <canvas id="chart10"></canvas>
+                <p class="source-text">Nguồn: Báo cáo tình hình kinh tế - xã hội các năm (251009_BC KTXH)</p>
+            </div>
+        </div>
+
+        <div class="footer-section">
+            <h2 class="footer-title">Danh mục tài liệu</h2>
+            <div>
+                <h3 class="font-semibold text-slate-700 mt-4 mb-2">Danh mục tài liệu trích dẫn</h3>
+                <ol class="list-decimal list-inside">
+                    <li class="list-item">Tổng hợp từ Báo cáo tình hình kinh tế - xã hội các năm (251009_BC KTXH_2021, 251009_BC KTXH_2022, 251009_BC KTXH_2023, 251009_BC KTXH_2024, 251009_BC KTXH_2025).</li>
+                </ol>
+            </div>
+            <div>
+                <h3 class="font-semibold text-slate-700 mt-4 mb-2">Danh mục nguồn tài liệu đính kèm</h3>
+                 <ol class="list-decimal list-inside">
+                    <li class="list-item">251016_0831_QT2_HocGiaKinhTeDecuongBaiBao_Sự phân hóa và sức chống chịu của kinh tế Việt Nam giai đoạn 2021-2025 Phân tích đối sánh khu vực FDI và kinh tế trong nước</li>
+                     <li class="list-item">251016_1525_GEM tạo Infographic biểu đồ từ dữ liệu đính kèm</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+<script>
+    const chartColors = {
+        blue: 'rgba(59, 130, 246, 0.8)',
+        red: 'rgba(239, 68, 68, 0.8)',
+        green: 'rgba(34, 197, 94, 0.8)',
+        yellow: 'rgba(234, 179, 8, 0.8)',
+        purple: 'rgba(139, 92, 246, 0.8)',
+        teal: 'rgba(20, 184, 166, 0.8)',
+        orange: 'rgba(249, 115, 22, 0.8)',
+        slate: 'rgba(100, 116, 139, 0.8)',
+        blue_border: 'rgb(59, 130, 246)',
+        red_border: 'rgb(239, 68, 68)',
+        green_border: 'rgb(34, 197, 94)',
+        yellow_border: 'rgb(234, 179, 8)',
+        purple_border: 'rgb(139, 92, 246)',
+        teal_border: 'rgb(20, 184, 166)',
+        orange_border: 'rgb(249, 115, 22)',
+        slate_border: 'rgb(100, 116, 139)'
+    };
+
+    Chart.defaults.font.family = "'Inter', sans-serif";
+    Chart.defaults.plugins.legend.position = 'bottom';
+
+    // Chart 1
+    new Chart(document.getElementById('chart1'), {
+        type: 'bar',
+        data: {
+            labels: ['2021', '2022', '2023', '2024 (DB)', '9T 2025 (Ước)'],
+            datasets: [{
+                label: 'Tốc độ tăng GDP (%)',
+                data: [2.58, 8.02, 5.05, 6.08, 7.85],
+                backgroundColor: chartColors.blue
+            }, {
+                label: 'Tốc độ tăng CPI (%)',
+                data: [1.84, 3.15, 3.25, 3.5, 4.0],
+                type: 'line',
+                borderColor: chartColors.red_border,
+                backgroundColor: chartColors.red,
+                tension: 0.3
+            }]
+        },
+        options: { responsive: true, scales: { y: { beginAtZero: true, title: { display: true, text: 'Phần trăm (%)' } } } }
+    });
+
+    // Chart 2
+    new Chart(document.getElementById('chart2'), {
+        type: 'line',
+        data: {
+            labels: ['Quý I', 'Quý II', 'Quý III', 'Quý IV'],
+            datasets: [
+                { label: '2021', data: [4.72, 6.61, -6.17, 5.22], borderColor: chartColors.red_border, backgroundColor: chartColors.red, tension: 0.3 },
+                { label: '2022', data: [5.03, 7.72, 13.67, 5.92], borderColor: chartColors.blue_border, backgroundColor: chartColors.blue, tension: 0.3 },
+                { label: '2023', data: [3.32, 4.14, 5.33, 6.72], borderColor: chartColors.green_border, backgroundColor: chartColors.green, tension: 0.3 },
+                { label: '2024', data: [5.66, 6.42, 6.50, 6.80], borderColor: chartColors.yellow_border, backgroundColor: chartColors.yellow, tension: 0.3 },
+                { label: '2025', data: [6.93, 7.96, 8.23, null], borderColor: chartColors.purple_border, backgroundColor: chartColors.purple, tension: 0.3, spanGaps: true }
+            ]
+        },
+        options: { responsive: true, scales: { y: { title: { display: true, text: 'Phần trăm (%)' } } } }
+    });
+
+    // Chart 3
+    new Chart(document.getElementById('chart3'), {
+        type: 'bar',
+        data: {
+            labels: ['2021', '2022', '2023', '2024 (DB)', '9T 2025 (Ước)'],
+            datasets: [
+                { label: 'Nông, lâm nghiệp và thủy sản', data: [2.90, 3.36, 3.83, 3.5, 3.84], backgroundColor: chartColors.green },
+                { label: 'Công nghiệp và xây dựng', data: [4.05, 7.78, 3.74, 6.9, 8.33], backgroundColor: chartColors.blue },
+                { label: 'Dịch vụ', data: [1.22, 9.99, 6.82, 6.6, 8.14], backgroundColor: chartColors.orange }
+            ]
+        },
+        options: { responsive: true, scales: { x: { stacked: false }, y: { stacked: false, title: { display: true, text: 'Phần trăm (%)' } } } }
+    });
+    
+    // Chart 4
+    new Chart(document.getElementById('chart4'), {
+        type: 'bar',
+        data: {
+            labels: ['2021', '2022', '2023', '2024 (DB)', '9T 2025 (Ước)'],
+            datasets: [
+                { label: 'Kim ngạch xuất khẩu', data: [336.31, 371.30, 355.5, 378.0, 308.52], backgroundColor: chartColors.teal },
+                { label: 'Kim ngạch nhập khẩu', data: [332.25, 358.90, 327.5, 365.0, 298.04], backgroundColor: chartColors.red },
+                { label: 'Cán cân thương mại', data: [4.06, 12.40, 28.0, 13.0, 10.48], borderColor: chartColors.purple_border, backgroundColor: chartColors.purple, type: 'line', tension: 0.3 }
+            ]
+        },
+        options: { responsive: true, scales: { y: { beginAtZero: false, title: { display: true, text: 'Tỷ USD' } } } }
+    });
+
+    // Chart 5
+    new Chart(document.getElementById('chart5'), {
+        type: 'bar',
+        data: {
+            labels: ['2021', '2022', '2023', '2024 (DB)', '9T 2025 (Ước)'],
+            datasets: [
+                { label: 'Khu vực kinh tế trong nước', data: [-25.36, -21.1, -20.3, -18.0, -23.28], backgroundColor: chartColors.red },
+                { label: 'Khu vực FDI', data: [29.36, 33.5, 48.3, 31.0, 33.76], backgroundColor: chartColors.green }
+            ]
+        },
+        options: { responsive: true, scales: { y: { title: { display: true, text: 'Tỷ USD' } } } }
+    });
+    
+    // Chart 6
+    new Chart(document.getElementById('chart6'), {
+        type: 'bar',
+        data: {
+            labels: ['2021', '2022', '2023', '2024', '9T 2025'],
+            datasets: [
+                { label: 'Số doanh nghiệp thành lập mới', data: [116.8, 148.5, 159.3, 170.0, 130.0], backgroundColor: chartColors.green },
+                { label: 'Số doanh nghiệp rút lui', data: [119.8, 143.2, 172.6, 180.0, 140.0], backgroundColor: chartColors.red }
+            ]
+        },
+        options: { responsive: true, scales: { y: { title: { display: true, text: 'Nghìn doanh nghiệp' } } } }
+    });
+    
+    // Chart 7
+    new Chart(document.getElementById('chart7'), {
+        type: 'bar',
+        data: {
+            labels: ['2021', '2022', '2023', '2024', '9T 2025'],
+            datasets: [
+                { label: 'Vốn đăng ký', data: [31.15, 27.72, 36.61, 38.0, 31.5], backgroundColor: chartColors.blue },
+                { label: 'Vốn thực hiện', data: [19.74, 22.4, 22.4, 23.5, 18.2], backgroundColor: chartColors.teal }
+            ]
+        },
+        options: { responsive: true, scales: { y: { title: { display: true, text: 'Tỷ USD' } } } }
+    });
+
+    // Chart 8
+    new Chart(document.getElementById('chart8'), {
+        type: 'bar',
+        data: {
+            labels: ['2021', '2022', '2023', '2024 (DB)', '9T 2025 (Ước)'],
+            datasets: [
+                { label: 'Tổng thu NSNN', data: [1568.4, 1815.5, 1717.8, 1750.0, 1350.0], backgroundColor: chartColors.green },
+                { label: 'Tổng chi NSNN', data: [1879.0, 1569.3, 2155.7, 2100.0, 1450.0], backgroundColor: chartColors.orange },
+                { label: 'Bội chi NSNN', data: [-310.6, 246.2, -437.9, -350.0, -100.0], type: 'line', borderColor: chartColors.red_border, backgroundColor: chartColors.red, tension: 0.3 }
+            ]
+        },
+        options: { responsive: true, scales: { y: { beginAtZero: false, title: { display: true, text: 'Nghìn tỷ đồng' } } } }
+    });
+    
+    // Chart 9
+    new Chart(document.getElementById('chart9'), {
+        type: 'line',
+        data: {
+            labels: ['2021', '2022', '2023', '2024 (DB)', '9T 2025 (Ước)'],
+            datasets: [
+                { label: 'Dệt', data: [1.1, 14.5, -2.3, 8.0, 9.5], borderColor: chartColors.blue_border, tension: 0.3 },
+                { label: 'Sản xuất trang phục', data: [0.9, 16.4, -5.8, 7.5, 9.0], borderColor: chartColors.teal_border, tension: 0.3 },
+                { label: 'Sản xuất điện tử, máy vi tính', data: [9.6, 9.5, -1.3, 5.0, 10.5], borderColor: chartColors.purple_border, tension: 0.3 },
+                { label: 'Sản xuất xe có động cơ', data: [-3.3, 11.3, -5.9, 6.0, 8.0], borderColor: chartColors.orange_border, tension: 0.3 }
+            ]
+        },
+        options: { responsive: true, scales: { y: { title: { display: true, text: 'Phần trăm (%)' } } } }
+    });
+    
+    // Chart 10
+    new Chart(document.getElementById('chart10'), {
+        type: 'line',
+        data: {
+            labels: ['2021', '2022', '2023', '2024 (DB)', '9T 2025 (Ước)'],
+            datasets: [
+                { label: 'Tỷ lệ thất nghiệp', data: [3.22, 2.32, 2.28, 2.25, 2.20], borderColor: chartColors.red_border, backgroundColor: chartColors.red, tension: 0.3 },
+                { label: 'Tỷ lệ thiếu việc làm', data: [3.10, 1.98, 2.06, 2.00, 1.85], borderColor: chartColors.yellow_border, backgroundColor: chartColors.yellow, tension: 0.3 }
+            ]
+        },
+        options: { responsive: true, scales: { y: { beginAtZero: false, title: { display: true, text: 'Phần trăm (%)' } } } }
+    });
+
+</script>
+</body>
+</html>

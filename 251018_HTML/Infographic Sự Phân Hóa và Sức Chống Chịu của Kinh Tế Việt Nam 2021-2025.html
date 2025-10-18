@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infographic: Sự Phân Hóa và Sức Chống Chịu của Kinh Tế Việt Nam 2021-2025</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Brilliant Blues -->
+    <!-- Plan Narrative & Structure: Infographic được cấu trúc theo một câu chuyện tường thuật logic, thay vì theo các chương của báo cáo gốc. Bắt đầu với các chỉ số vĩ mô chính để tạo bối cảnh (Màn 1). Tiếp theo, đi thẳng vào luận điểm cốt lõi về "kinh tế hai tốc độ" bằng cách so sánh trực diện hai khối kinh tế (Màn 2). Sau đó, phân tích sâu hơn từng "trụ cột" để giải thích nguyên nhân (Màn 3). Cuối cùng, trình bày các hàm ý chính sách như một giải pháp và hướng đi tương lai (Màn 4). Luồng tường thuật này (Bối cảnh -> Vấn đề -> Nguyên nhân -> Giải pháp) giúp người dùng tiêu hóa thông tin phức tạp một cách tự nhiên và hiệu quả nhất. -->
+    <!-- Visualization & Content Choices: 1. Tổng quan vĩ mô: Biểu đồ kết hợp cột và đường (GDP & CPI) để thể hiện mối quan hệ, và biểu đồ đường (GDP quý) để nhấn mạnh sự biến động. Mục tiêu: Thay đổi. 2. Kinh tế hai tốc độ: Biểu đồ cột nhóm là lựa chọn tối ưu để so sánh trực diện, làm nổi bật sự tương phản giữa xuất siêu FDI và nhập siêu của khối nội địa. Mục tiêu: So sánh. 3. Phân tích trụ cột: Biểu đồ cột cho thấy quy mô vốn FDI (Thông tin) và tình hình doanh nghiệp (So sánh). 4. Hàm ý chính sách: Sử dụng thẻ card và icon Unicode để trình bày nội dung văn bản một cách trực quan, dễ đọc. Mục tiêu: Sắp xếp. Tất cả đều dùng Chart.js (Canvas), không dùng SVG/Mermaid. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f9ff;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 450px;
+            max-height: 55vh;
+        }
+        .nav-link {
+            transition: all 0.3s ease;
+        }
+        .nav-link:hover {
+            color: #0c4a6e;
+        }
+        .active-nav {
+             color: #0c4a6e;
+             font-weight: 600;
+        }
+    </style>
+</head>
+<body class="text-slate-800">
+    <header class="bg-white/80 backdrop-blur-lg sticky top-0 z-50 shadow-sm">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <div class="font-bold text-lg text-sky-900">Phân Tích Kinh Tế VN</div>
+            <div class="hidden md:flex space-x-8 text-sm font-medium text-slate-600" id="nav-menu">
+                <a href="#section-1" class="nav-link">Bối Cảnh Vĩ Mô</a>
+                <a href="#section-2" class="nav-link">Kinh Tế Hai Tốc Độ</a>
+                <a href="#section-3" class="nav-link">Phân Tích Trụ Cột</a>
+                <a href="#section-4" class="nav-link">Hàm Ý Chính Sách</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section class="text-center py-20 sm:py-28">
+            <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight text-sky-900">Sự Phân Hóa & Sức Chống Chịu</h1>
+            <p class="mt-6 max-w-3xl mx-auto text-lg text-slate-600">Một infographic tương tác, phân tích bức tranh kinh tế Việt Nam giai đoạn 2021-2025: một nền kinh tế hai tốc độ với trụ đỡ FDI và những thách thức của khối nội địa.</p>
+        </section>
+
+        <section id="section-1" class="py-16">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-sky-900">Màn 1: Bối Cảnh Kinh Tế Vĩ Mô</h2>
+                <p class="mt-4 max-w-3xl mx-auto text-slate-600">Giai đoạn 2021-2025 chứng kiến một quỹ đạo tăng trưởng đầy biến động, thể hiện khả năng phục hồi mạnh mẽ sau đại dịch nhưng cũng đối mặt với nhiều thách thức từ bối cảnh toàn cầu. Các biểu đồ dưới đây cung cấp cái nhìn tổng quan về hiệu suất kinh tế vĩ mô.</p>
+            </div>
+            <div class="bg-white rounded-xl shadow-lg p-6 md:p-8">
+                 <div class="chart-container">
+                    <canvas id="gdpCpiChart"></canvas>
+                </div>
+            </div>
+             <div class="bg-white rounded-xl shadow-lg p-6 md:p-8 mt-8">
+                 <div class="chart-container">
+                    <canvas id="quarterlyGdpChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section id="section-2" class="py-16">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-sky-900">Màn 2: Luận Điểm Chính - Nền Kinh Tế Hai Tốc Độ</h2>
+                <p class="mt-4 max-w-3xl mx-auto text-slate-600">Đây là "trái tim" của bản phân tích. Mặc dù cán cân thương mại tổng thể luôn dương, việc bóc tách dữ liệu lại cho thấy một sự thật tương phản sâu sắc: toàn bộ thặng dư được tạo ra bởi khu vực FDI, trong khi khu vực kinh tế trong nước liên tục nhập siêu.</p>
+            </div>
+            <div class="bg-white rounded-xl shadow-lg p-6 md:p-8">
+                 <div class="chart-container">
+                    <canvas id="tradeBalanceChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section id="section-3" class="py-16">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-sky-900">Màn 3: Phân Tích Sâu Các Trụ Cột Kinh Tế</h2>
+                <p class="mt-4 max-w-3xl mx-auto text-slate-600">Để hiểu rõ hơn về nền kinh tế hai tốc độ, chúng ta cần phân tích riêng rẽ hai trụ cột chính: sức mạnh của khu vực FDI và những thách thức mà khu vực kinh tế nội địa đang đối mặt.</p>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="bg-white rounded-xl shadow-lg p-6 md:p-8">
+                    <h3 class="font-bold text-xl text-center mb-4 text-emerald-700">Trụ Đỡ FDI: Dòng Vốn Bền Bỉ</h3>
+                    <p class="text-sm text-slate-500 text-center mb-6">Dòng vốn FDI thực hiện duy trì đà tăng trưởng ổn định, thể hiện niềm tin của nhà đầu tư nước ngoài và đóng vai trò là động lực quan trọng cho tăng trưởng và xuất khẩu.</p>
+                    <div class="chart-container" style="height: 350px;">
+                        <canvas id="fdiChart"></canvas>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-lg p-6 md:p-8">
+                    <h3 class="font-bold text-xl text-center mb-4 text-amber-700">Thách Thức Kinh Tế Nội Địa</h3>
+                     <p class="text-sm text-slate-500 text-center mb-6">Khu vực trong nước đối mặt với nhiều khó khăn, thể hiện qua xu hướng đáng báo động khi số doanh nghiệp rút lui khỏi thị trường liên tục cao hơn số thành lập mới.</p>
+                    <div class="chart-container" style="height: 350px;">
+                        <canvas id="enterpriseChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="section-4" class="py-16">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-sky-900">Màn 4: Hàm Ý Chính Sách Cho Tương Lai (2026-2030)</h2>
+                <p class="mt-4 max-w-3xl mx-auto text-slate-600">Dựa trên các phân tích, báo cáo đề xuất ba nhóm giải pháp chiến lược nhằm củng cố sức chống chịu nội tại, nâng cao năng lực cạnh tranh của doanh nghiệp Việt Nam và thúc đẩy phát triển bền vững.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-xl shadow-lg p-8 transform hover:-translate-y-2 transition-transform duration-300">
+                    <div class="text-4xl mb-4">⚖️</div>
+                    <h3 class="font-bold text-lg mb-2">Môi trường Vĩ mô Cân bằng</h3>
+                    <p class="text-slate-600 text-sm">Kiến tạo chính sách tiền tệ-tài khóa linh hoạt, hoàn thiện khung pháp lý cho kinh tế số và xanh, đảm bảo cạnh tranh công bằng.</p>
+                </div>
+                 <div class="bg-white rounded-xl shadow-lg p-8 transform hover:-translate-y-2 transition-transform duration-300">
+                    <div class="text-4xl mb-4">🚀</div>
+                    <h3 class="font-bold text-lg mb-2">Nâng cao Năng lực Nội tại</h3>
+                    <p class="text-slate-600 text-sm">Triển khai chương trình quốc gia "Made in Vietnam 4.0", hỗ trợ doanh nghiệp trở thành nhà cung ứng toàn cầu và thúc đẩy đổi mới sáng tạo.</p>
+                </div>
+                 <div class="bg-white rounded-xl shadow-lg p-8 transform hover:-translate-y-2 transition-transform duration-300">
+                    <div class="text-4xl mb-4">🌱</div>
+                    <h3 class="font-bold text-lg mb-2">Thu hút FDI có Chọn lọc</h3>
+                    <p class="text-slate-600 text-sm">Chuyển đổi chiến lược từ "số lượng" sang "chất lượng", sàng lọc FDI dựa trên "Chỉ số Lan tỏa Kinh tế" (ESI) và phát triển các hệ sinh thái công nghiệp.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="border-t mt-16">
+        <div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8 text-center text-sm text-slate-500">
+             <p>Infographic dựa trên báo cáo "Sự phân hóa và sức chống chịu của kinh tế Việt Nam giai đoạn 2021-2025".</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const data = {
+                labels: ['2021', '2022', '2023', ['2024', '(Dự báo)'], ['9T 2025', '(Ước tính)']],
+                gdpGrowth: [2.58, 8.02, 5.05, 6.08, 7.85],
+                cpi: [1.84, 3.15, 3.25, 3.5, 4.0],
+                quarterlyLabels: ['Quý I', 'Quý II', 'Quý III', 'Quý IV'],
+                quarterlyGdp: {
+                    '2021': [4.72, 6.61, -6.17, 5.22],
+                    '2022': [5.03, 7.72, 13.67, 5.92],
+                    '2023': [3.32, 4.14, 5.33, 6.72],
+                    '2024': [5.66, 6.42, 6.5, 6.8],
+                    '2025': [6.93, 7.96, 8.23, null]
+                },
+                tradeBalanceDomestic: [-25.36, -21.1, -20.3, -18.0, -23.28],
+                tradeBalanceFDI: [29.36, 33.5, 48.3, 31.0, 33.76],
+                fdiRegistered: [31.15, 27.72, 36.61, 38.0, 31.5],
+                fdiRealized: [19.74, 22.4, 22.4, 23.5, 18.2],
+                enterpriseNew: [116.8, 148.5, 159.3, 170.0, 130.0],
+                enterpriseWithdrawn: [119.8, 143.2, 172.6, 180.0, 140.0]
+            };
+
+            const tooltipTitleCallback = (tooltipItems) => {
+                const item = tooltipItems[0];
+                let label = item.chart.data.labels[item.dataIndex];
+                if (Array.isArray(label)) {
+                  return label.join(' ');
+                }
+                return label;
+            };
+            
+            const baseChartOptions = {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            padding: 20,
+                            font: { size: 12 }
+                        }
+                    },
+                    tooltip: {
+                        enabled: true,
+                        backgroundColor: '#0f172a',
+                        titleFont: { size: 14, weight: 'bold' },
+                        bodyFont: { size: 12 },
+                        padding: 12,
+                        cornerRadius: 4,
+                        callbacks: {
+                           title: tooltipTitleCallback
+                        }
+                    }
+                },
+                scales: {
+                    x: { grid: { display: false } },
+                    y: { grid: { color: '#e2e8f0' } }
+                }
+            };
+
+            const gdpCpiCtx = document.getElementById('gdpCpiChart').getContext('2d');
+            new Chart(gdpCpiCtx, {
+                type: 'bar',
+                data: {
+                    labels: data.labels,
+                    datasets: [{
+                        label: 'Tốc độ tăng GDP (%)',
+                        data: data.gdpGrowth,
+                        backgroundColor: '#0ea5e9',
+                        yAxisID: 'y',
+                    }, {
+                        label: 'Tốc độ tăng CPI bình quân (%)',
+                        data: data.cpi,
+                        borderColor: '#f97316',
+                        backgroundColor: '#f97316',
+                        type: 'line',
+                        tension: 0.4,
+                        yAxisID: 'y',
+                    }]
+                },
+                options: { ...baseChartOptions, plugins: { ...baseChartOptions.plugins, title: { display: true, text: 'Tăng trưởng GDP và Lạm phát (CPI) hàng năm', font: {size: 16, weight: 'bold'}, padding: {bottom: 20} } }, scales: { y: { beginAtZero: true, title: { display: true, text: '%' } } } }
+            });
+
+            const quarterlyGdpCtx = document.getElementById('quarterlyGdpChart').getContext('2d');
+            new Chart(quarterlyGdpCtx, {
+                type: 'line',
+                data: {
+                    labels: data.quarterlyLabels,
+                    datasets: [
+                        { label: '2021', data: data.quarterlyGdp['2021'], borderColor: '#64748b', tension: 0.1 },
+                        { label: '2022', data: data.quarterlyGdp['2022'], borderColor: '#0ea5e9', tension: 0.1, borderWidth: 3 },
+                        { label: '2023', data: data.quarterlyGdp['2023'], borderColor: '#f59e0b', tension: 0.1 },
+                        { label: '2024', data: data.quarterlyGdp['2024'], borderColor: '#10b981', tension: 0.1, borderDash: [5, 5] },
+                        { label: '2025', data: data.quarterlyGdp['2025'], borderColor: '#8b5cf6', tension: 0.1, borderDash: [5, 5] }
+                    ]
+                },
+                options: { ...baseChartOptions, plugins: { ...baseChartOptions.plugins, title: { display: true, text: 'Tốc độ tăng GDP theo quý (%)', font: {size: 16, weight: 'bold'}, padding: {bottom: 20} } }, scales: { y: { title: { display: true, text: '%' } } } }
+            });
+
+            const tradeBalanceCtx = document.getElementById('tradeBalanceChart').getContext('2d');
+            new Chart(tradeBalanceCtx, {
+                type: 'bar',
+                data: {
+                    labels: data.labels,
+                    datasets: [{
+                        label: 'Khu vực kinh tế trong nước',
+                        data: data.tradeBalanceDomestic,
+                        backgroundColor: '#f59e0b'
+                    }, {
+                        label: ['Khu vực có vốn đầu tư', 'nước ngoài (FDI)'],
+                        data: data.tradeBalanceFDI,
+                        backgroundColor: '#0ea5e9'
+                    }]
+                },
+                options: { ...baseChartOptions, plugins: { ...baseChartOptions.plugins, title: { display: true, text: 'Cán cân thương mại theo khu vực kinh tế (tỷ USD)', font: {size: 16, weight: 'bold'}, padding: {bottom: 20} } }, scales: { y: { stacked: false, title: { display: true, text: 'Tỷ USD' } } } }
+            });
+
+            const fdiCtx = document.getElementById('fdiChart').getContext('2d');
+            new Chart(fdiCtx, {
+                type: 'bar',
+                data: {
+                    labels: data.labels,
+                    datasets: [{
+                        label: 'Vốn thực hiện',
+                        data: data.fdiRealized,
+                        backgroundColor: '#10b981'
+                    }, {
+                        label: 'Vốn đăng ký',
+                        data: data.fdiRegistered,
+                        backgroundColor: '#a7f3d0'
+                    }]
+                },
+                options: { ...baseChartOptions, plugins: { ...baseChartOptions.plugins, legend: { position: 'top' } }, scales: { y: { stacked: true, title: { display: true, text: 'Tỷ USD' } } } }
+            });
+            
+            const enterpriseCtx = document.getElementById('enterpriseChart').getContext('2d');
+            new Chart(enterpriseCtx, {
+                type: 'bar',
+                data: {
+                    labels: data.labels,
+                    datasets: [{
+                        label: 'Thành lập mới',
+                        data: data.enterpriseNew,
+                        backgroundColor: '#22c55e'
+                    }, {
+                        label: 'Rút lui khỏi thị trường',
+                        data: data.enterpriseWithdrawn,
+                        backgroundColor: '#ef4444'
+                    }]
+                },
+                options: { ...baseChartOptions, plugins: { ...baseChartOptions.plugins, legend: { position: 'top' } }, scales: { y: { title: { display: true, text: 'Nghìn doanh nghiệp' } } } }
+            });
+
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const navMenu = document.getElementById('nav-menu');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        navLinks.forEach(link => {
+                            link.classList.toggle('active-nav', link.getAttribute('href').substring(1) === entry.target.id);
+                        });
+                    }
+                });
+            }, { rootMargin: "-50% 0px -50% 0px" });
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>251016_1822_QT1.1_GEM tạo Infographic biểu đồ từ dữ liệu đính kèm_Kinh tế-Xã hội Việt Nam</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f2f5;
+        }
+        .chart-container {
+            background-color: #ffffff;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+        h1, h2, h3 {
+            color: #1a202c;
+        }
+        .source-note {
+            font-size: 0.875rem;
+            color: #718096;
+            margin-top: 16px;
+        }
+        .report-title h1 {
+            font-size: 1rem;
+            font-weight: 400;
+        }
+        .report-title h2 {
+            font-size: 1.875rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 0.5rem;
+        }
+        .list-decimal {
+            list-style-type: decimal;
+            padding-left: 1.5rem;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-6 md:p-8">
+    <div class="max-w-7xl mx-auto bg-white rounded-xl shadow-lg p-6 md:p-10">
+        <!-- Report Header -->
+        <div class="report-title text-center mb-10">
+            <h1>251016_1822_QT1.1_GEM tạo Infographic biểu đồ từ dữ liệu đính kèm_Kinh tế-Xã hội Việt Nam</h1>
+            <h2 class="mt-2">BÁO CÁO INFOGRAPHIC KINH TẾ-XÃ HỘI VIỆT NAM</h2>
+        </div>
+
+        <!-- Table of Contents -->
+        <div class="mb-12">
+            <h3 class="text-xl font-semibold mb-4">Mục lục</h3>
+            <ul class="space-y-2 text-blue-600">
+                <li><a href="#chart1-section" class="hover:underline">1. Biểu đồ 1: Tốc độ tăng trưởng GDP Quý I (2021-2025)</a></li>
+                <li><a href="#chart2-section" class="hover:underline">2. Biểu đồ 2: Tổng mức bán lẻ hàng hóa và doanh thu dịch vụ tiêu dùng Quý I (2021-2025)</a></li>
+                <li><a href="#chart3-section" class="hover:underline">3. Biểu đồ 3: Lượng khách quốc tế đến Việt Nam Quý I (2021-2025)</a></li>
+                <li><a href="#chart4-section" class="hover:underline">4. Biểu đồ 4: Cơ cấu kinh tế Việt Nam Quý I năm 2025</a></li>
+                <li><a href="#references" class="hover:underline">5. Danh mục tài liệu</a></li>
+            </ul>
+        </div>
+
+        <!-- Chart 1: GDP Growth Rate -->
+        <section id="chart1-section" class="chart-container">
+            <h3 class="section-title">Biểu đồ 1: Tốc độ tăng trưởng GDP Quý I (2021-2025)</h3>
+            <div>
+                <canvas id="gdpChart"></canvas>
+            </div>
+            <p class="source-note">
+                <strong>Ghi chú:</strong> Dữ liệu thể hiện tốc độ tăng trưởng GDP của Quý I mỗi năm so với cùng kỳ năm trước. Tốc độ tăng trưởng cho thấy sự phục hồi và tăng tốc mạnh mẽ của nền kinh tế, đặc biệt trong năm 2024 và 2025.<br>
+                <strong>Nguồn:</strong> Tổng hợp từ Báo cáo Tình hình Kinh tế - Xã hội các năm 2021, 2022, 2023, 2024, 2025.
+            </p>
+        </section>
+
+        <!-- Chart 2: Retail Sales -->
+        <section id="chart2-section" class="chart-container">
+            <h3 class="section-title">Biểu đồ 2: Tổng mức bán lẻ hàng hóa và doanh thu dịch vụ tiêu dùng Quý I (2021-2025)</h3>
+            <div>
+                <canvas id="retailChart"></canvas>
+            </div>
+            <p class="source-note">
+                <strong>Ghi chú:</strong> Biểu đồ thể hiện sự phục hồi và tăng trưởng ổn định của tiêu dùng trong nước qua các năm.<br>
+                <strong>Nguồn:</strong> Tổng hợp từ Báo cáo Tình hình Kinh tế - Xã hội các năm 2021, 2022, 2023, 2024, 2025.
+            </p>
+        </section>
+
+        <!-- Chart 3: International Visitors -->
+        <section id="chart3-section" class="chart-container">
+            <h3 class="section-title">Biểu đồ 3: Lượng khách quốc tế đến Việt Nam Quý I (2021-2025)</h3>
+            <div>
+                <canvas id="tourismChart"></canvas>
+            </div>
+            <p class="source-note">
+                <strong>Ghi chú:</strong> Dữ liệu cho thấy sự phục hồi ngoạn mục của ngành du lịch sau đại dịch COVID-19, với lượng khách quốc tế Quý I năm 2025 đã vượt qua mức trước đại dịch.<br>
+                <strong>Nguồn:</strong> Tổng hợp từ Báo cáo Tình hình Kinh tế - Xã hội các năm 2021, 2022, 2023, 2024, 2025.
+            </p>
+        </section>
+        
+        <!-- Chart 4: Economic Structure -->
+        <section id="chart4-section" class="chart-container">
+            <h3 class="section-title">Biểu đồ 4: Cơ cấu kinh tế Việt Nam Quý I năm 2025</h3>
+            <div class="max-w-md mx-auto">
+                <canvas id="structureChart"></canvas>
+            </div>
+             <p class="source-note">
+                <strong>Ghi chú:</strong> Biểu đồ thể hiện tỷ trọng đóng góp của các khu vực kinh tế vào GDP. Khu vực Dịch vụ tiếp tục là động lực tăng trưởng chính của nền kinh tế.<br>
+                <strong>Nguồn:</strong> Báo cáo Tình hình Kinh tế - Xã hội Quý I năm 2025.
+            </p>
+        </section>
+
+        <!-- Data Tables -->
+        <section class="chart-container">
+            <h3 class="section-title">Bảng số liệu tổng hợp</h3>
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Chỉ tiêu</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">2021</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">2022</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">2023</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">2024</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">2025</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200">
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Tốc độ tăng GDP Quý I (%)</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">4,48</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">5,03</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">3,32</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">5,66</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">6,93</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Tổng mức bán lẻ và DVTD Quý I (Nghìn tỷ đồng)</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">1.291,1</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">1.318,0</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">1.505,3</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">1.537,6</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">1.708,3</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Khách quốc tế Quý I (Nghìn lượt người)</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">48,1</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">91,0</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">2.699,5</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">4.642,8</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">6.018,7</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- References -->
+        <section id="references" class="mt-12">
+            <h3 class="section-title">Danh mục tài liệu</h3>
+            
+            <h4 class="text-lg font-semibold mt-6 mb-2">Danh mục tài liệu trích dẫn</h4>
+            <ol class="list-decimal text-gray-700">
+                <li>Tổng cục Thống kê (2021), *Báo cáo Tình hình Kinh tế - Xã hội Quý I năm 2021*.</li>
+                <li>Tổng cục Thống kê (2022), *Báo cáo Tình hình Kinh tế - Xã hội Quý I năm 2022*.</li>
+                <li>Tổng cục Thống kê (2023), *Báo cáo Tình hình Kinh tế - Xã hội Quý I năm 2023*.</li>
+                <li>Tổng cục Thống kê (2024), *Báo cáo Tình hình Kinh tế - Xã hội Quý I năm 2024*.</li>
+                <li>Cục Thống kê (2025), *Báo cáo Tình hình Kinh tế - Xã hội Quý I năm 2025*.</li>
+            </ol>
+
+            <h4 class="text-lg font-semibold mt-6 mb-2">Danh mục nguồn tài liệu đính kèm</h4>
+            <ol class="list-decimal text-gray-700">
+                <li>Người dùng (2025), *251009_BC KTXH_2021*.</li>
+                <li>Người dùng (2025), *251009_BC KTXH_2022*.</li>
+                <li>Người dùng (2025), *251009_BC KTXH_2023*.</li>
+                <li>Người dùng (2025), *251009_BC KTXH_2024*.</li>
+                <li>Người dùng (2025), *251009_BC KTXH_2025*.</li>
+            </ol>
+        </section>
+    </div>
+
+    <script>
+        const chartColors = {
+            blue: 'rgba(59, 130, 246, 0.7)',
+            green: 'rgba(16, 185, 129, 0.7)',
+            red: 'rgba(239, 68, 68, 0.7)',
+            yellow: 'rgba(245, 158, 11, 0.7)',
+            purple: 'rgba(139, 92, 246, 0.7)',
+            sky: 'rgba(14, 165, 233, 0.7)',
+            teal: 'rgba(20, 184, 166, 0.7)',
+        };
+
+        const chartBorders = {
+            blue: 'rgb(59, 130, 246)',
+            green: 'rgb(16, 185, 129)',
+            red: 'rgb(239, 68, 68)',
+            yellow: 'rgb(245, 158, 11)',
+            purple: 'rgb(139, 92, 246)',
+            sky: 'rgb(14, 165, 233)',
+            teal: 'rgb(20, 184, 166)',
+        };
+        
+        const chartOptions = {
+            responsive: true,
+            maintainAspectRatio: true,
+            plugins: {
+                legend: {
+                    position: 'top',
+                    labels: {
+                        font: {
+                            family: 'Inter'
+                        }
+                    }
+                },
+                tooltip: {
+                    bodyFont: {
+                        family: 'Inter'
+                    },
+                    titleFont: {
+                        family: 'Inter'
+                    }
+                }
+            },
+            scales: {
+                x: {
+                    ticks: {
+                        font: {
+                            family: 'Inter'
+                        }
+                    },
+                    grid: {
+                        display: false
+                    }
+                },
+                y: {
+                    ticks: {
+                        font: {
+                            family: 'Inter'
+                        }
+                    },
+                    grid: {
+                        color: '#e5e7eb'
+                    }
+                }
+            }
+        };
+
+        // GDP Chart
+        const gdpCtx = document.getElementById('gdpChart').getContext('2d');
+        new Chart(gdpCtx, {
+            type: 'bar',
+            data: {
+                labels: ['2021', '2022', '2023', '2024', '2025'],
+                datasets: [{
+                    label: 'Tốc độ tăng GDP Quý I (%)',
+                    data: [4.48, 5.03, 3.32, 5.66, 6.93],
+                    backgroundColor: [
+                        chartColors.blue,
+                        chartColors.green,
+                        chartColors.yellow,
+                        chartColors.purple,
+                        chartColors.red
+                    ],
+                    borderColor: [
+                        chartBorders.blue,
+                        chartBorders.green,
+                        chartBorders.yellow,
+                        chartBorders.purple,
+                        chartBorders.red
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                ...chartOptions,
+                plugins: {
+                   ...chartOptions.plugins,
+                    legend: { display: false }
+                },
+                scales: {
+                    ...chartOptions.scales,
+                    y: {
+                       ...chartOptions.scales.y,
+                        title: {
+                            display: true,
+                            text: 'Phần trăm (%)'
+                        }
+                    }
+                }
+            }
+        });
+
+        // Retail Chart
+        const retailCtx = document.getElementById('retailChart').getContext('2d');
+        new Chart(retailCtx, {
+            type: 'bar',
+            data: {
+                labels: ['2021', '2022', '2023', '2024', '2025'],
+                datasets: [{
+                    label: 'Tổng mức bán lẻ và DVTD Quý I (Nghìn tỷ đồng)',
+                    data: [1291.1, 1318.0, 1505.3, 1537.6, 1708.3],
+                    backgroundColor: chartColors.green,
+                    borderColor: chartBorders.green,
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                ...chartOptions,
+                 plugins: {
+                   ...chartOptions.plugins,
+                    legend: { display: false }
+                },
+                 scales: {
+                    ...chartOptions.scales,
+                    y: {
+                       ...chartOptions.scales.y,
+                        title: {
+                            display: true,
+                            text: 'Nghìn tỷ đồng'
+                        }
+                    }
+                }
+            }
+        });
+
+        // Tourism Chart
+        const tourismCtx = document.getElementById('tourismChart').getContext('2d');
+        new Chart(tourismCtx, {
+            type: 'line',
+            data: {
+                labels: ['2021', '2022', '2023', '2024', '2025'],
+                datasets: [{
+                    label: 'Khách quốc tế Quý I (Nghìn lượt)',
+                    data: [48.1, 91.0, 2699.5, 4642.8, 6018.7],
+                    backgroundColor: chartColors.purple,
+                    borderColor: chartBorders.purple,
+                    borderWidth: 2,
+                    fill: true,
+                    tension: 0.1
+                }]
+            },
+            options: {
+                ...chartOptions,
+                plugins: {
+                   ...chartOptions.plugins,
+                    legend: { display: false }
+                },
+                scales: {
+                    ...chartOptions.scales,
+                    y: {
+                       ...chartOptions.scales.y,
+                        title: {
+                            display: true,
+                            text: 'Nghìn lượt người'
+                        }
+                    }
+                }
+            }
+        });
+        
+        // Economic Structure Chart
+        const structureCtx = document.getElementById('structureChart').getContext('2d');
+        new Chart(structureCtx, {
+            type: 'pie',
+            data: {
+                labels: ['Nông, lâm nghiệp và thủy sản', 'Công nghiệp và xây dựng', 'Dịch vụ', 'Thuế sản phẩm'],
+                datasets: [{
+                    label: 'Cơ cấu kinh tế Quý I/2025 (%)',
+                    data: [11.56, 36.31, 43.44, 8.69],
+                    backgroundColor: [
+                        chartColors.green,
+                        chartColors.blue,
+                        chartColors.yellow,
+                        chartColors.sky
+                    ],
+                    borderColor: '#ffffff',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                 plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            font: {
+                                family: 'Inter'
+                            },
+                            boxWidth: 20,
+                            padding: 20
+                        }
+                    },
+                     tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                let label = context.label || '';
+                                if (label) {
+                                    label += ': ';
+                                }
+                                if (context.parsed !== null) {
+                                    label += context.parsed + '%';
+                                }
+                                return label;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+    </script>
+</body>
+</html>

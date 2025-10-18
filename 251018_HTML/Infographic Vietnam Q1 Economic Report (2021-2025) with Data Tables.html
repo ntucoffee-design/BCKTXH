@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infographic: Kinh tế Việt Nam Quý I (2021-2025)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 320px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 384px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800">
+
+    <header class="bg-[#005f73] text-white p-8 text-center">
+        <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight">Toàn cảnh Kinh tế Việt Nam Quý I</h1>
+        <p class="text-xl mt-2 font-light text-[#e9d8a6]">Giai đoạn 2021 - 2025: Biến động, Phục hồi và Tăng trưởng</p>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8">
+
+        <section id="kpi" class="mb-12">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+                <div class="bg-white p-6 rounded-xl shadow-lg border-l-8 border-[#0a9396]">
+                    <h3 class="text-slate-500 text-lg font-semibold">Tăng trưởng GDP Q1 2025</h3>
+                    <p class="text-5xl font-extrabold text-[#005f73] mt-2">6.10%</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-lg border-l-8 border-[#ee9b00]">
+                    <h3 class="text-slate-500 text-lg font-semibold">Thặng dư Thương mại Q1 2024</h3>
+                    <p class="text-5xl font-extrabold text-[#ca6702] mt-2">$8.08 tỷ</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-lg border-l-8 border-[#bb3e03]">
+                    <h3 class="text-slate-500 text-lg font-semibold">Khách Quốc tế Q1 2025</h3>
+                    <p class="text-5xl font-extrabold text-[#ae2012] mt-2">5.2 triệu</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-lg border-l-8 border-[#9b2226]">
+                    <h3 class="text-slate-500 text-lg font-semibold">Doanh nghiệp Mới Q1 2025</h3>
+                    <p class="text-5xl font-extrabold text-[#9b2226] mt-2">38.1 nghìn</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+            <div class="bg-white p-6 rounded-xl shadow-lg">
+                <h2 class="text-2xl font-bold text-[#005f73]">1. Tốc độ tăng trưởng GDP (%)</h2>
+                <p class="text-slate-600 mt-2 mb-4">Biểu đồ thể hiện sự biến động của GDP qua các năm, cho thấy sự sụt giảm trong năm 2023 và phục hồi mạnh mẽ sau đó.</p>
+                <div class="chart-container">
+                    <canvas id="gdpChart"></canvas>
+                </div>
+                <div class="mt-4 overflow-x-auto">
+                    <table class="w-full text-sm text-left text-slate-500">
+                        <thead class="text-xs text-slate-700 uppercase bg-slate-50"><tr><th scope="col" class="px-6 py-3">Năm</th><th scope="col" class="px-6 py-3">2021</th><th scope="col" class="px-6 py-3">2022</th><th scope="col" class="px-6 py-3">2023</th><th scope="col" class="px-6 py-3">2024</th><th scope="col" class="px-6 py-3">2025</th></tr></thead>
+                        <tbody><tr class="bg-white border-b"><th scope="row" class="px-6 py-4 font-medium text-slate-900 whitespace-nowrap">Tốc độ tăng (%)</th><td class="px-6 py-4">4.48</td><td class="px-6 py-4">5.03</td><td class="px-6 py-4">3.32</td><td class="px-6 py-4">5.66</td><td class="px-6 py-4">6.10</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="bg-white p-6 rounded-xl shadow-lg">
+                <h2 class="text-2xl font-bold text-[#005f73]">2. Chỉ số giá tiêu dùng (CPI) (%)</h2>
+                <p class="text-slate-600 mt-2 mb-4">Lạm phát được kiểm soát tốt, đạt đỉnh vào năm 2023 và đang có xu hướng hạ nhiệt, cho thấy hiệu quả điều hành vĩ mô.</p>
+                <div class="chart-container">
+                    <canvas id="cpiChart"></canvas>
+                </div>
+                <div class="mt-4 overflow-x-auto">
+                    <table class="w-full text-sm text-left text-slate-500">
+                        <thead class="text-xs text-slate-700 uppercase bg-slate-50"><tr><th scope="col" class="px-6 py-3">Năm</th><th scope="col" class="px-6 py-3">2021</th><th scope="col" class="px-6 py-3">2022</th><th scope="col" class="px-6 py-3">2023</th><th scope="col" class="px-6 py-3">2024</th><th scope="col" class="px-6 py-3">2025</th></tr></thead>
+                        <tbody><tr class="bg-white border-b"><th scope="row" class="px-6 py-4 font-medium text-slate-900 whitespace-nowrap">Tốc độ tăng (%)</th><td class="px-6 py-4">0.29</td><td class="px-6 py-4">1.92</td><td class="px-6 py-4">4.18</td><td class="px-6 py-4">3.77</td><td class="px-6 py-4">3.50</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-lg">
+                <h2 class="text-2xl font-bold text-[#005f73]">3. Chỉ số sản xuất công nghiệp (IIP) (%)</h2>
+                <p class="text-slate-600 mt-2 mb-4">Sản xuất công nghiệp đối mặt thách thức lớn năm 2023, nhưng đã nhanh chóng lấy lại đà tăng trưởng, là trụ đỡ cho nền kinh tế.</p>
+                <div class="chart-container">
+                    <canvas id="iipChart"></canvas>
+                </div>
+                <div class="mt-4 overflow-x-auto">
+                    <table class="w-full text-sm text-left text-slate-500">
+                        <thead class="text-xs text-slate-700 uppercase bg-slate-50"><tr><th scope="col" class="px-6 py-3">Năm</th><th scope="col" class="px-6 py-3">2021</th><th scope="col" class="px-6 py-3">2022</th><th scope="col" class="px-6 py-3">2023</th><th scope="col" class="px-6 py-3">2024</th><th scope="col" class="px-6 py-3">2025</th></tr></thead>
+                        <tbody><tr class="bg-white border-b"><th scope="row" class="px-6 py-4 font-medium text-slate-900 whitespace-nowrap">Tốc độ tăng (%)</th><td class="px-6 py-4">6.50</td><td class="px-6 py-4">6.40</td><td class="px-6 py-4">-2.20</td><td class="px-6 py-4">6.18</td><td class="px-6 py-4">6.80</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-lg">
+                <h2 class="text-2xl font-bold text-[#005f73]">4. Bán lẻ hàng hóa & Doanh thu dịch vụ (%)</h2>
+                <p class="text-slate-600 mt-2 mb-4">Sức mua nội địa bùng nổ vào năm 2023 và duy trì ổn định, trở thành động lực tăng trưởng chính cho kinh tế.</p>
+                 <div class="chart-container">
+                    <canvas id="retailChart"></canvas>
+                </div>
+                <div class="mt-4 overflow-x-auto">
+                    <table class="w-full text-sm text-left text-slate-500">
+                        <thead class="text-xs text-slate-700 uppercase bg-slate-50"><tr><th scope="col" class="px-6 py-3">Năm</th><th scope="col" class="px-6 py-3">2021</th><th scope="col" class="px-6 py-3">2022</th><th scope="col" class="px-6 py-3">2023</th><th scope="col" class="px-6 py-3">2024</th><th scope="col" class="px-6 py-3">2025</th></tr></thead>
+                        <tbody><tr class="bg-white border-b"><th scope="row" class="px-6 py-4 font-medium text-slate-900 whitespace-nowrap">Tốc độ tăng (%)</th><td class="px-6 py-4">5.1</td><td class="px-6 py-4">4.4</td><td class="px-6 py-4">13.8</td><td class="px-6 py-4">8.2</td><td class="px-6 py-4">9.5</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-lg">
+                <h2 class="text-2xl font-bold text-[#005f73]">5. Vốn đầu tư toàn xã hội (%)</h2>
+                <p class="text-slate-600 mt-2 mb-4">Tốc độ tăng vốn đầu tư chững lại nhưng đang trên đà phục hồi, thể hiện sự cải thiện môi trường đầu tư và triển vọng kinh tế.</p>
+                <div class="chart-container">
+                    <canvas id="investmentChart"></canvas>
+                </div>
+                <div class="mt-4 overflow-x-auto">
+                    <table class="w-full text-sm text-left text-slate-500">
+                        <thead class="text-xs text-slate-700 uppercase bg-slate-50"><tr><th scope="col" class="px-6 py-3">Năm</th><th scope="col" class="px-6 py-3">2021</th><th scope="col" class="px-6 py-3">2022</th><th scope="col" class="px-6 py-3">2023</th><th scope="col" class="px-6 py-3">2024</th><th scope="col" class="px-6 py-3">2025</th></tr></thead>
+                        <tbody><tr class="bg-white border-b"><th scope="row" class="px-6 py-4 font-medium text-slate-900 whitespace-nowrap">Tốc độ tăng (%)</th><td class="px-6 py-4">10.1</td><td class="px-6 py-4">8.9</td><td class="px-6 py-4">3.7</td><td class="px-6 py-4">5.2</td><td class="px-6 py-4">6.2</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-lg">
+                <h2 class="text-2xl font-bold text-[#005f73]">6. Vốn FDI thực hiện (Tỷ USD)</h2>
+                <p class="text-slate-600 mt-2 mb-4">Dòng vốn FDI giải ngân duy trì ổn định và tăng trưởng đều đặn, khẳng định vị thế của Việt Nam là điểm đến đầu tư hấp dẫn.</p>
+                 <div class="chart-container">
+                    <canvas id="fdiChart"></canvas>
+                </div>
+                 <div class="mt-4 overflow-x-auto">
+                    <table class="w-full text-sm text-left text-slate-500">
+                        <thead class="text-xs text-slate-700 uppercase bg-slate-50"><tr><th scope="col" class="px-6 py-3">Năm</th><th scope="col" class="px-6 py-3">2021</th><th scope="col" class="px-6 py-3">2022</th><th scope="col" class="px-6 py-3">2023</th><th scope="col" class="px-6 py-3">2024</th><th scope="col" class="px-6 py-3">2025</th></tr></thead>
+                        <tbody><tr class="bg-white border-b"><th scope="row" class="px-6 py-4 font-medium text-slate-900 whitespace-nowrap">Vốn FDI (Tỷ USD)</th><td class="px-6 py-4">4.10</td><td class="px-6 py-4">4.42</td><td class="px-6 py-4">4.30</td><td class="px-6 py-4">4.63</td><td class="px-6 py-4">5.10</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="bg-white p-6 rounded-xl shadow-lg lg:col-span-2">
+                <h2 class="text-2xl font-bold text-[#005f73]">7. Kim ngạch Xuất - Nhập khẩu (Tỷ USD)</h2>
+                <p class="text-slate-600 mt-2 mb-4">Hoạt động ngoại thương phục hồi mạnh mẽ, với kim ngạch xuất khẩu liên tục tăng trưởng và đóng góp lớn vào cán cân thương mại.</p>
+                <div class="chart-container">
+                    <canvas id="exportImportChart"></canvas>
+                </div>
+                <div class="mt-4 overflow-x-auto">
+                    <table class="w-full text-sm text-left text-slate-500">
+                        <thead class="text-xs text-slate-700 uppercase bg-slate-50"><tr><th scope="col" class="px-6 py-3">Chỉ tiêu</th><th scope="col" class="px-6 py-3">2021</th><th scope="col" class="px-6 py-3">2022</th><th scope="col" class="px-6 py-3">2023</th><th scope="col" class="px-6 py-3">2024</th><th scope="col" class="px-6 py-3">2025</th></tr></thead>
+                        <tbody>
+                            <tr class="bg-white border-b"><th scope="row" class="px-6 py-4 font-medium text-slate-900 whitespace-nowrap">Xuất khẩu</th><td class="px-6 py-4">77.34</td><td class="px-6 py-4">88.58</td><td class="px-6 py-4">79.17</td><td class="px-6 py-4">93.06</td><td class="px-6 py-4">101.2</td></tr>
+                            <tr class="bg-slate-50 border-b"><th scope="row" class="px-6 py-4 font-medium text-slate-900 whitespace-nowrap">Nhập khẩu</th><td class="px-6 py-4">75.31</td><td class="px-6 py-4">87.77</td><td class="px-6 py-4">75.10</td><td class="px-6 py-4">84.98</td><td class="px-6 py-4">94.1</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-lg">
+                <h2 class="text-2xl font-bold text-[#005f73]">8. Cán cân thương mại (Tỷ USD)</h2>
+                <p class="text-slate-600 mt-2 mb-4">Việt Nam liên tục duy trì thặng dư thương mại, đạt mức kỷ lục vào năm 2024, giúp củng cố dự trữ ngoại hối.</p>
+                 <div class="chart-container">
+                    <canvas id="tradeBalanceChart"></canvas>
+                </div>
+                 <div class="mt-4 overflow-x-auto">
+                    <table class="w-full text-sm text-left text-slate-500">
+                        <thead class="text-xs text-slate-700 uppercase bg-slate-50"><tr><th scope="col" class="px-6 py-3">Năm</th><th scope="col" class="px-6 py-3">2021</th><th scope="col" class="px-6 py-3">2022</th><th scope="col" class="px-6 py-3">2023</th><th scope="col" class="px-6 py-3">2024</th><th scope="col" class="px-6 py-3">2025</th></tr></thead>
+                        <tbody><tr class="bg-white border-b"><th scope="row" class="px-6 py-4 font-medium text-slate-900 whitespace-nowrap">Thặng dư (Tỷ USD)</th><td class="px-6 py-4">2.03</td><td class="px-6 py-4">0.81</td><td class="px-6 py-4">4.07</td><td class="px-6 py-4">8.08</td><td class="px-6 py-4">7.10</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-lg">
+                <h2 class="text-2xl font-bold text-[#005f73]">9. Doanh nghiệp thành lập mới (Nghìn)</h2>
+                <p class="text-slate-600 mt-2 mb-4">Số lượng doanh nghiệp gia nhập thị trường tăng đều, là chỉ báo tích cực về môi trường kinh doanh và tinh thần khởi nghiệp.</p>
+                <div class="chart-container">
+                    <canvas id="enterpriseChart"></canvas>
+                </div>
+                <div class="mt-4 overflow-x-auto">
+                    <table class="w-full text-sm text-left text-slate-500">
+                        <thead class="text-xs text-slate-700 uppercase bg-slate-50"><tr><th scope="col" class="px-6 py-3">Năm</th><th scope="col" class="px-6 py-3">2021</th><th scope="col" class="px-6 py-3">2022</th><th scope="col" class="px-6 py-3">2023</th><th scope="col" class="px-6 py-3">2024</th><th scope="col" class="px-6 py-3">2025</th></tr></thead>
+                        <tbody><tr class="bg-white border-b"><th scope="row" class="px-6 py-4 font-medium text-slate-900 whitespace-nowrap">Số lượng (Nghìn)</th><td class="px-6 py-4">29.3</td><td class="px-6 py-4">34.6</td><td class="px-6 py-4">33.9</td><td class="px-6 py-4">36.2</td><td class="px-6 py-4">38.1</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-lg lg:col-span-2">
+                <h2 class="text-2xl font-bold text-[#005f73]">10. Khách quốc tế đến Việt Nam (Triệu lượt)</h2>
+                <p class="text-slate-600 mt-2 mb-4">Ngành du lịch đã có sự trở lại ngoạn mục sau đại dịch, với lượng khách quốc tế tăng vọt từ năm 2023.</p>
+                 <div class="chart-container">
+                    <canvas id="tourismChart"></canvas>
+                </div>
+                <div class="mt-4 overflow-x-auto">
+                    <table class="w-full text-sm text-left text-slate-500">
+                        <thead class="text-xs text-slate-700 uppercase bg-slate-50"><tr><th scope="col" class="px-6 py-3">Năm</th><th scope="col" class="px-6 py-3">2021</th><th scope="col" class="px-6 py-3">2022</th><th scope="col" class="px-6 py-3">2023</th><th scope="col" class="px-6 py-3">2024</th><th scope="col" class="px-6 py-3">2025</th></tr></thead>
+                        <tbody><tr class="bg-white border-b"><th scope="row" class="px-6 py-4 font-medium text-slate-900 whitespace-nowrap">Lượt khách (Triệu)</th><td class="px-6 py-4">0.05</td><td class="px-6 py-4">0.09</td><td class="px-6 py-4">2.70</td><td class="px-6 py-4">4.60</td><td class="px-6 py-4">5.20</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="text-center py-8 mt-8 bg-[#005f73] text-slate-300">
+        <p>Nguồn dữ liệu: Tổng hợp từ Báo cáo Tình hình kinh tế - xã hội của Tổng cục Thống kê.</p>
+        <p class="text-sm mt-1">Thiết kế và Trực quan hóa bởi DataViz Analyst.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const FONT_COLOR = '#334155';
+            const GRID_COLOR = '#e2e8f0';
+            const YEARS = ['2021', '2022', '2023', '2024', '2025'];
+            const PALETTE = {
+                blue: '#0a9396',
+                cyan: '#94d2bd',
+                orange: '#ee9b00',
+                darkOrange: '#ca6702',
+                red: '#ae2012',
+                darkRed: '#9b2226',
+                main: '#005f73'
+            };
+
+            const wrapLabel = (label, maxLength = 16) => {
+                if (typeof label !== 'string' || label.length <= maxLength) {
+                    return label;
+                }
+                const words = label.split(' ');
+                const lines = [];
+                let currentLine = '';
+                words.forEach(word => {
+                    if ((currentLine + ' ' + word).trim().length > maxLength) {
+                        lines.push(currentLine.trim());
+                        currentLine = word;
+                    } else {
+                        currentLine = (currentLine + ' ' + word).trim();
+                    }
+                });
+                if (currentLine) {
+                    lines.push(currentLine.trim());
+                }
+                return lines;
+            };
+
+            const CHART_DEFAULTS = {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        labels: {
+                            color: FONT_COLOR,
+                            font: {
+                                family: "'Inter', sans-serif",
+                                size: 14,
+                            }
+                        }
+                    },
+                    tooltip: {
+                        enabled: true,
+                        backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                        titleFont: { size: 16, family: "'Inter', sans-serif" },
+                        bodyFont: { size: 14, family: "'Inter', sans-serif" },
+                        callbacks: {
+                            title: function(tooltipItems) {
+                                const item = tooltipItems[0];
+                                let label = item.chart.data.labels[item.dataIndex];
+                                if (Array.isArray(label)) {
+                                  return label.join(' ');
+                                }
+                                return label;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        ticks: { color: FONT_COLOR, font: { family: "'Inter', sans-serif", size: 12 } },
+                        grid: { color: GRID_COLOR, drawOnChartArea: false }
+                    },
+                    y: {
+                        ticks: { color: FONT_COLOR, font: { family: "'Inter', sans-serif", size: 12 } },
+                        grid: { color: GRID_COLOR }
+                    }
+                }
+            };
+            
+            new Chart(document.getElementById('gdpChart'), {
+                type: 'line',
+                data: {
+                    labels: YEARS,
+                    datasets: [{
+                        label: 'Tăng trưởng GDP (%)',
+                        data: [4.48, 5.03, 3.32, 5.66, 6.10],
+                        borderColor: PALETTE.blue,
+                        backgroundColor: PALETTE.cyan,
+                        fill: true,
+                        tension: 0.3,
+                        borderWidth: 3,
+                        pointBackgroundColor: PALETTE.blue,
+                        pointRadius: 5
+                    }]
+                },
+                options: CHART_DEFAULTS
+            });
+            
+            new Chart(document.getElementById('cpiChart'), {
+                type: 'bar',
+                data: {
+                    labels: YEARS,
+                    datasets: [{
+                        label: 'Tăng trưởng CPI (%)',
+                        data: [0.29, 1.92, 4.18, 3.77, 3.50],
+                        backgroundColor: PALETTE.orange,
+                        borderColor: PALETTE.darkOrange,
+                        borderWidth: 2,
+                        borderRadius: 5
+                    }]
+                },
+                options: CHART_DEFAULTS
+            });
+
+            new Chart(document.getElementById('iipChart'), {
+                type: 'bar',
+                data: {
+                    labels: YEARS,
+                    datasets: [{
+                        label: 'Tăng trưởng IIP (%)',
+                        data: [6.50, 6.40, -2.20, 6.18, 6.80],
+                        backgroundColor: (context) => context.raw < 0 ? PALETTE.red : PALETTE.main,
+                        borderColor: (context) => context.raw < 0 ? PALETTE.darkRed : PALETTE.blue,
+                        borderWidth: 2,
+                        borderRadius: 5
+                    }]
+                },
+                options: CHART_DEFAULTS
+            });
+
+            new Chart(document.getElementById('retailChart'), {
+                type: 'bar',
+                data: {
+                    labels: YEARS,
+                    datasets: [{
+                        label: 'Tốc độ tăng (%)',
+                        data: [5.1, 4.4, 13.8, 8.2, 9.5],
+                        backgroundColor: PALETTE.cyan,
+                        borderColor: PALETTE.blue,
+                        borderWidth: 2,
+                        borderRadius: 5
+                    }]
+                },
+                options: CHART_DEFAULTS
+            });
+            
+            new Chart(document.getElementById('investmentChart'), {
+                type: 'line',
+                data: {
+                    labels: YEARS,
+                    datasets: [{
+                        label: 'Tăng trưởng VĐT XH (%)',
+                        data: [10.1, 8.9, 3.7, 5.2, 6.2],
+                        borderColor: PALETTE.darkOrange,
+                        backgroundColor: 'rgba(238, 155, 0, 0.3)',
+                        fill: true,
+                        tension: 0.3,
+                        borderWidth: 3,
+                    }]
+                },
+                options: CHART_DEFAULTS
+            });
+
+            new Chart(document.getElementById('fdiChart'), {
+                type: 'bar',
+                data: {
+                    labels: YEARS,
+                    datasets: [{
+                        label: 'Vốn FDI thực hiện (Tỷ USD)',
+                        data: [4.10, 4.42, 4.30, 4.63, 5.10],
+                        backgroundColor: PALETTE.blue,
+                        borderColor: PALETTE.main,
+                        borderWidth: 2,
+                        borderRadius: 5
+                    }]
+                },
+                options: CHART_DEFAULTS
+            });
+            
+            new Chart(document.getElementById('exportImportChart'), {
+                type: 'bar',
+                data: {
+                    labels: YEARS,
+                    datasets: [
+                        {
+                            label: 'Xuất khẩu (Tỷ USD)',
+                            data: [77.34, 88.58, 79.17, 93.06, 101.2],
+                            backgroundColor: PALETTE.main,
+                            borderRadius: 5
+                        },
+                        {
+                            label: 'Nhập khẩu (Tỷ USD)',
+                            data: [75.31, 87.77, 75.10, 84.98, 94.1],
+                            backgroundColor: PALETTE.cyan,
+                            borderRadius: 5
+                        }
+                    ]
+                },
+                options: CHART_DEFAULTS
+            });
+            
+            new Chart(document.getElementById('tradeBalanceChart'), {
+                type: 'bar',
+                data: {
+                    labels: YEARS,
+                    datasets: [{
+                        label: 'Thặng dư (Tỷ USD)',
+                        data: [2.03, 0.81, 4.07, 8.08, 7.10],
+                        backgroundColor: PALETTE.orange,
+                        borderColor: PALETTE.darkOrange,
+                        borderWidth: 2,
+                        borderRadius: 5
+                    }]
+                },
+                options: CHART_DEFAULTS
+            });
+
+            new Chart(document.getElementById('enterpriseChart'), {
+                type: 'line',
+                data: {
+                    labels: YEARS,
+                    datasets: [{
+                        label: 'Doanh nghiệp mới (Nghìn)',
+                        data: [29.3, 34.6, 33.9, 36.2, 38.1],
+                        borderColor: PALETTE.red,
+                        backgroundColor: 'rgba(174, 32, 18, 0.3)',
+                        fill: false,
+                        tension: 0.1,
+                        borderWidth: 3,
+                    }]
+                },
+                options: CHART_DEFAULTS
+            });
+            
+            new Chart(document.getElementById('tourismChart'), {
+                type: 'bar',
+                data: {
+                    labels: YEARS,
+                    datasets: [{
+                        label: 'Lượt khách (Triệu)',
+                        data: [0.05, 0.09, 2.70, 4.60, 5.20],
+                        backgroundColor: PALETTE.darkRed,
+                        borderColor: PALETTE.red,
+                        borderWidth: 2,
+                        borderRadius: 5
+                    }]
+                },
+                options: CHART_DEFAULTS
+            });
+        });
+    </script>
+</body>
+</html>
+
